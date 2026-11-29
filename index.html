@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FocusRest · 专注有节，护眼有度</title>
-<meta name="description" content="FocusRest 是一款 macOS 菜单栏专注与护眼休息提醒 App。全屏休息遮罩、会议录屏智能暂停、数据只存本机。">
+<meta name="description" content="FocusRest 是一款 macOS 菜单栏专注与护眼休息提醒 App。全屏休息遮罩、会议录屏智能暂停、实时天气与流光背景、数据只存本机。">
 <link rel="stylesheet" href="assets/i18n.css">
 <style>
   :root {
@@ -128,6 +128,8 @@
     background: color-mix(in srgb, var(--mint) 14%, transparent);
     border-radius: 999px; padding: 2px 9px;
   }
+  .grid-note { text-align: center; color: var(--faint); font-size: 14px; margin: 34px 0 0; }
+  .buy-note { color: var(--faint); font-size: 13.5px; margin: 22px 0 0; }
 
   /* ---------- Pro 聚焦 ---------- */
   .pro-panel { display: grid; grid-template-columns: 1.1fr .9fr; gap: 60px; align-items: center; }
@@ -219,8 +221,8 @@
         </div>
       </div>
       <div class="hero-shot">
-        <img data-lang-img="zh" src="assets/cn-menu.png" data-i18n-alt alt="FocusRest 菜单栏面板截图">
-        <img data-lang-img="en" src="assets/en-menu.png" data-i18n-alt alt="FocusRest menu bar panel screenshot">
+        <img data-lang-img="zh" src="assets/cn-menu.png" data-i18n-alt alt="FocusRest 菜单栏面板：问候、当日天气与专注倒计时">
+        <img data-lang-img="en" src="assets/en-menu.png" data-i18n-alt alt="FocusRest menu bar panel with greeting, live weather and countdown">
       </div>
     </div>
   </div>
@@ -241,7 +243,7 @@
         <div class="card">
           <div class="icon"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg></div>
           <h3 data-i18n>全屏休息遮罩</h3>
-          <p data-i18n="i-c2">提醒时刻每块屏幕同步亮起，护眼文案 + 舒缓背景，起身远眺放松。</p>
+          <p data-i18n="i-c2">到点时每一块屏幕同步亮起，热插拔、分辨率变化自动跟随；护眼文案配舒缓背景，提醒你起身远眺。</p>
         </div>
         <div class="card">
           <div class="icon"><svg viewBox="0 0 24 24"><path d="M15 10l5.5-3.5v11L15 14M3 6h12v12H3zM12 12l-4 4"/></svg></div>
@@ -249,21 +251,22 @@
           <p data-i18n="i-c3">检测会议、录屏与空闲状态，重要时刻不打扰，回来自动续上计时。</p>
         </div>
         <div class="card">
-          <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg></div>
-          <h3><span data-i18n>休息页自定义</span><span class="badge">PRO</span></h3>
-          <p data-i18n="i-c4">纯色、渐变或自定义图片背景，文字颜色与透明度可调，延迟 / 跳过按钮随心配。</p>
+          <div class="icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><path d="M8 2.5v1.6M3.4 8H5M12.6 3.4 11.4 4.6M3.4 3.4 4.6 4.6"/><path d="M10 19h7.2a3.6 3.6 0 0 0 .5-7.2 5 5 0 0 0-9.6-1.2A3.7 3.7 0 0 0 10 19z"/></svg></div>
+          <h3><span data-i18n>Apple Weather 天气</span><span class="badge">PRO</span></h3>
+          <p data-i18n="i-c7">菜单栏一行、休息页胶囊，实时显示所选城市的温度与天气；温度按城市当地习惯以 °C/°F 呈现，流光背景还会随天气现象自动调色。</p>
         </div>
         <div class="card">
-          <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg></div>
-          <h3 data-i18n>本地数据统计</h3>
-          <p data-i18n="i-c5">专注、短休、长休、延迟、跳过五类计数与时段分布图，一键导出 CSV。</p>
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 1 0-18c4.6 0 8 3.1 8 6.6 0 2.4-2 3.9-4.4 3.9H14a2 2 0 0 0-1.4 3.4A1.5 1.5 0 0 1 12 21z"/><circle cx="8.2" cy="9.5" r=".9"/><circle cx="12" cy="7.2" r=".9"/><circle cx="15.6" cy="9.6" r=".9"/></svg></div>
+          <h3><span data-i18n>休息页个性化</span><span class="badge">PRO</span></h3>
+          <p data-i18n="i-c4">渐变 / 流光 / 自定义图片三档背景，文字颜色与页面透明度可调，延迟 / 跳过按钮随心配。</p>
         </div>
         <div class="card">
           <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9.2 12l2 2 3.6-4"/></svg></div>
           <h3 data-i18n>数据只存本机</h3>
-          <p data-i18n="i-c6">无账户、无服务器、无追踪 SDK。App 甚至没有申请网络权限。</p>
+          <p data-i18n="i-c6">无账户、无服务器、无追踪 SDK。专注、短休、长休、延迟、跳过五类记录只留在你的 Mac 上，保留 180 天、随时导出 CSV；唯一出网是可选天气直连苹果天气与地图服务。</p>
         </div>
       </div>
+      <p class="grid-note" data-i18n="i-free-note">免费版同样包含：休眠与锁屏自动暂停、每次休息轮换护眼提示、开机自启与菜单栏一键控制。</p>
     </div>
   </section>
 
@@ -277,13 +280,15 @@
           <li data-i18n>视频会议中 · 摄像头或麦克风被占用时自动暂停</li>
           <li data-i18n>屏幕录制 / 共享中 · 遮罩绝不抢屏</li>
           <li data-i18n>长时间离开 · 空闲自动暂停，回来自动继续</li>
-          <li data-i18n>休眠与锁屏 · 计时智能挂起，不误算你的休息</li>
+          <li data-i18n>全景统计 · 昨日 / 本周 / 本月 / 上月，健康趋势一目了然</li>
+          <li data-i18n>天气随行 · 搜索选城、不动用定位权限；流光背景随阴晴昼夜自动调色</li>
           <li data-i18n>到点想再战一会儿？延迟几分钟，或跳过这次休息</li>
         </ul>
+        <p class="buy-note" data-i18n="i-pro-buy">月付或年付订阅，新用户首 7 天免费；也可一次性终身买断。支付与取消均由 App Store 完成。</p>
       </div>
       <div class="shot">
-        <img data-lang-img="zh" src="assets/cn-break-night.png" data-i18n-alt alt="全屏休息遮罩（夜间森林背景）">
-        <img data-lang-img="en" src="assets/en-break-night.png" data-i18n-alt alt="Full-screen break overlay with forest backdrop">
+        <img data-lang-img="zh" src="assets/cn-break-night.png" data-i18n-alt alt="全屏休息遮罩：流光背景随天气自动调色，左上角天气胶囊、底部延迟与跳过">
+        <img data-lang-img="en" src="assets/en-break-night.png" data-i18n-alt alt="Full-screen break overlay with aurora backdrop and weather capsule">
       </div>
     </div>
   </section>
@@ -293,7 +298,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2 data-i18n>简约，是认真的克制</h2>
-        <p data-i18n="i-gal-lead">菜单栏、设置、统计，每一屏都只留下必要的东西。设置页预览与真实休息页共用同一套排版，所见即所得。</p>
+        <p data-i18n="i-gal-lead">从菜单栏到设置、统计与关于，每一屏都只留下必要的东西。设置页预览与真实休息页共用同一套排版，所见即所得。</p>
       </div>
       <div class="gallery">
         <figure>
@@ -312,24 +317,17 @@
         </figure>
         <figure>
           <div class="frame">
+            <img data-lang-img="zh" src="assets/cn-general.png" data-i18n-alt alt="通用设置：开机自启、语言、天气与智能暂停">
+            <img data-lang-img="en" src="assets/en-general.png" data-i18n-alt alt="General settings: launch at login, language, weather and smart pause">
+          </div>
+          <figcaption data-i18n>通用设置 · 开机自启与六种界面语言</figcaption>
+        </figure>
+        <figure>
+          <div class="frame">
             <img data-lang-img="zh" src="assets/cn-stats.png" data-i18n-alt alt="数据统计：专注与休息计数、时段分布">
             <img data-lang-img="en" src="assets/en-stats.png" data-i18n-alt alt="Statistics: focus and break counts with time-of-day chart">
           </div>
           <figcaption data-i18n>数据统计 · 只看趋势，不供你上头</figcaption>
-        </figure>
-        <figure>
-          <div class="frame">
-            <img data-lang-img="zh" src="assets/cn-general.png" data-i18n-alt alt="通用设置：开机自启、语言与智能暂停">
-            <img data-lang-img="en" src="assets/en-general.png" data-i18n-alt alt="General settings: launch at login, language and smart pause">
-          </div>
-          <figcaption data-i18n>通用设置 · 开机自启与六种界面语言</figcaption>
-        </figure>
-        <figure class="wide">
-          <div class="frame">
-            <img data-lang-img="zh" src="assets/cn-break-mountain.png" data-i18n-alt alt="全屏休息遮罩（山脉背景）">
-            <img data-lang-img="en" src="assets/en-break-mountain.png" data-i18n-alt alt="Full-screen break overlay with mountain backdrop">
-          </div>
-          <figcaption data-i18n>休息遮罩 · 每块屏幕，同一时刻</figcaption>
         </figure>
       </div>
     </div>
@@ -342,7 +340,7 @@
         <svg viewBox="0 0 24 24"><path d="M12 2.5l7.5 3.2v5.1c0 4.8-3.2 8.8-7.5 10.7-4.3-1.9-7.5-5.9-7.5-10.7V5.7z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6"/></svg>
       </div>
       <h2 data-i18n>你的休息数据，只属于你</h2>
-      <p data-i18n="i-promise">FocusRest 不收集、不上传、不共享任何个人数据。没有账户体系，没有分析 SDK，沙盒里甚至没有网络权限。统计留在你的 Mac 上，随时可以导出，卸载即清空。</p>
+      <p data-i18n="i-promise">FocusRest 不收集、不上传、不共享任何个人数据。没有账户体系，没有分析 SDK，开发者也没有任何服务器；唯一的出网是天气功能开启后，直连苹果天气与地图搜索服务获取公开数据。统计留在你的 Mac 上，随时可以导出，卸载即清空。</p>
       <div class="links">
         <a href="privacy.html"><span data-i18n>隐私政策</span></a>
         <a href="terms.html"><span data-i18n>服务条款</span></a>
