@@ -29,9 +29,14 @@
 .lang-menu button.on { color: var(--mint); font-weight: 700; }
 .lang-menu button.on::after { content: "✓"; }
 
-/* 截图语言：简体中文显示 cn-*，其余语言显示 en-*（App 无各语种截图，回退英文界面图） */
+/* 截图语言：cn/en 两套由 CSS 直接按 html[lang] 显隐；ja/ko/de/es/fr/it/nl/pt-BR
+   自有图默认全藏，当前语言的图由 i18n.js 在 apply() 里用内联 !important 顶开展示
+   （某槽缺该语种图时回退 en）。必须 !important：页面后段内联样式里有
+   .hero-shot img / .gallery img 的 display:block，同权重靠后、会压过普通属性规则。 */
 html:not([lang="zh-Hans"]) [data-lang-img="zh"] { display: none !important; }
 html[lang="zh-Hans"] [data-lang-img="en"] { display: none !important; }
+[data-lang-img="ja"], [data-lang-img="ko"], [data-lang-img="de"], [data-lang-img="es"],
+[data-lang-img="fr"], [data-lang-img="it"], [data-lang-img="nl"], [data-lang-img="pt-BR"] { display: none !important; }
 
 /* 拉丁语系改用 SF Pro 标题字体（与原有 en 规则一致，扩展到 de / es） */
 html:lang(en) h1, html:lang(de) h1, html:lang(es) h1,

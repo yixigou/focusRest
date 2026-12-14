@@ -1,11 +1,14 @@
 /* =============================================================
  * FocusRest 官网多语言机制（与 App 内 L10n.swift 同一套设计）：
- * - 语言集合与 App 对齐：zh-Hans / zh-Hant / en / ja / ko / de / es；
+ * - 语言集合与 App 对齐：zh-Hans / zh-Hant / en / ja / ko / de / es / fr / pt-BR / it / nl；
  * - 以简体中文原文作键（短文案用空 data-i18n 自动取元素文本，
  *   长段落用显式短键），缺译运行时回退中文原文；
  * - 优先级：URL ?lang= > localStorage 上次选择 > 浏览器系统语言 > 简体；
- * - 截图只有 cn、en 两套：简体中文显示 cn 图，其余语言显示 en 图，
- *   可见性由 data-lang-img + i18n.css 依据 html[lang] 处理，不经过字典。
+ * - 截图分语出图：cn/en 由 data-lang-img + i18n.css 按 html[lang] 显隐；
+ *   ja/ko/de/es/fr/it/nl/pt-BR 有自有截图，apply() 逐槽切换——槽内没有该语种图
+ *   或语言是繁中时，回退显示 en 图；均不经过字典；
+ * - App Store 下载链接按语言分区的原理相同：[data-store-link] 在 apply() 里
+ *   改写 href（简体中文 → 国区，其余 → 美区），不经过字典。
  * ============================================================= */
 (function () {
   var LANGS = [
@@ -15,9 +18,18 @@
     { code: "ja",      name: "日本語"   },
     { code: "ko",      name: "한국어"   },
     { code: "de",      name: "Deutsch"  },
-    { code: "es",      name: "Español"  }
+    { code: "es",      name: "Español"  },
+    { code: "fr",      name: "Français" },
+    // 葡语只出巴西版（与 App 一致），欧葡等浏览器语言一并归一到 pt-BR
+    { code: "pt-BR",   name: "Português (Brasil)" },
+    { code: "it",      name: "Italiano" },
+    { code: "nl",      name: "Nederlands" }
   ];
   var STORE_KEY = "focusrest-site-lang";
+  // App Store 分区链接（数字 ID 取自 App Store Connect 的 Apple ID）：
+  // 简体中文（大陆）走国区，其余语言（含繁中，主要面向港澳台及海外）走美区
+  var APP_URL_CN = "https://apps.apple.com/cn/app/focusrest/id6835884579";
+  var APP_URL_US = "https://apps.apple.com/us/app/focusrest/id6835884579";
   var dicts = {};       // code -> {key: value}
   var entries = [];     // 收集到的可翻译节点
   var titleEntry = null;
@@ -34,7 +46,8 @@
     if (l.indexOf("zh") === 0) {
       return /hant|tw|hk|mo/.test(l) ? "zh-Hant" : "zh-Hans";
     }
-    var rest = ["en", "ja", "ko", "de", "es"];
+    if (l === "pt" || l.indexOf("pt-") === 0) return "pt-BR";
+    var rest = ["en", "ja", "ko", "de", "es", "fr", "it", "nl"];
     for (var j = 0; j < rest.length; j++) {
       if (l === rest[j] || l.indexOf(rest[j] + "-") === 0) return rest[j];
     }
@@ -144,6 +157,26 @@
     });
     if (descEntry) descEntry.el.setAttribute("content", tr(descEntry.key) || descEntry.orig);
     document.title = tr(titleEntry.key) || titleEntry.orig;
+    // 下载按钮按语言切商店分区；与文案同一时机改写，手动切语言即时生效
+    Array.prototype.forEach.call(document.querySelectorAll("[data-store-link]"), function (el) {
+      el.href = current === "zh-Hans" ? APP_URL_CN : APP_URL_US;
+    });
+    // 截图逐槽切换（ja/ko/de/es/fr/it/nl/pt-BR 自有图）：i18n.css 里这八类图默认 !important 全藏，
+    // 这里只给「当前语言且该槽有图」的那张顶内联 !important display:block——
+    // 内联 !important 才能赢过作者样式表的 !important；其余情况清内联交回 CSS。
+    var OWN_IMG = { ja: 1, ko: 1, de: 1, es: 1, fr: 1, it: 1, nl: 1, "pt-BR": 1 };
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lang-img]"), function (el) {
+      var code = el.getAttribute("data-lang-img");
+      if (!OWN_IMG[code] && code !== "en") return; // zh 显隐仍由 CSS 按 html[lang] 处理
+      var own = !!el.parentNode.querySelector('[data-lang-img="' + current + '"]');
+      if (code === "en") {
+        // 八语态下该槽有自有图时藏 en 回退图，其余情况清内联交回 CSS
+        el.style.setProperty("display", OWN_IMG[current] && own ? "none" : "", "important");
+      } else {
+        var show = OWN_IMG[current] && code === current && own;
+        el.style.setProperty("display", show ? "block" : "", "important");
+      }
+    });
     try { localStorage.setItem(STORE_KEY, current); } catch (e) {}
     updateSwitch();
   }
