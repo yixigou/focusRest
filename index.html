@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FocusRest · 专注有节，护眼有度</title>
-<meta name="description" content="FocusRest 是一款 macOS 菜单栏专注与护眼休息提醒 App。全屏休息遮罩、会议录屏智能暂停、实时天气与流光背景、数据只存本机。">
+<meta name="description" content="FocusRest 是一款 macOS 菜单栏专注与护眼休息提醒 App。全屏休息遮罩、会议录屏智能暂停、实时天气、流光背景与休息音乐，数据只存本机。">
 <link rel="stylesheet" href="assets/i18n.css">
 <style>
   :root {
@@ -209,8 +209,10 @@
         <p class="sub" data-i18n="i-sub">FocusRest 安静地住在菜单栏里，按你的节奏提醒专注与休息。到点了，所有屏幕轻轻暗下，陪你望一眼 6 米外的地方。</p>
 
         <div class="cta-row">
-          <!-- App Store 徽章字样全球统一为英文，遵循 Apple 营销规范，不翻译 -->
-          <a class="btn-store" href="https://apps.apple.com/app/id6835884579" target="_blank" rel="noopener">
+          <!-- App Store 徽章字样全球统一为英文，遵循 Apple 营销规范，不翻译；
+               href 由 i18n.js 按当前语言改写（简体 → 国区 /cn/，其余 → 美区 /us/），
+               静态默认值保留无地区通用链接作无 JS 兜底（Apple 会按地区自动跳转） -->
+          <a class="btn-store" data-store-link href="https://apps.apple.com/app/id6835884579" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.86-3.08.38-1.09-.5-2.08-.55-3.2 0-1.44.66-2.62.63-3.58-.39C4.9 15.75 5.1 9.9 9.3 9.65c1.35.07 2.29.74 3.06.79 1.15-.24 2.26-.92 3.5-.83 1.62.13 2.84.8 3.55 2.14-3.16 2.13-2.44 6.32.56 7.36-.62 1.47-1.42 2.9-2.92 1.17zM12.6 9.5c-.2-2.4 1.8-4.5 4.1-4.6.35 2.5-2.2 4.7-4.1 4.6z"/></svg>
             <span>
               <span class="small">Download on the</span>
@@ -223,6 +225,14 @@
       <div class="hero-shot">
         <img data-lang-img="zh" src="assets/cn-menu.png" data-i18n-alt alt="FocusRest 菜单栏面板：问候、当日天气与专注倒计时">
         <img data-lang-img="en" src="assets/en-menu.png" data-i18n-alt alt="FocusRest menu bar panel with greeting, live weather and countdown">
+        <img data-lang-img="ja" src="assets/ja-menu.png" data-i18n-alt alt="FocusRest menu bar panel with greeting, live weather and countdown">
+        <img data-lang-img="ko" src="assets/ko-menu.png" data-i18n-alt alt="FocusRest menu bar panel with greeting, live weather and countdown">
+        <img data-lang-img="de" src="assets/de-menu.png" data-i18n-alt alt="FocusRest menu bar panel with greeting, live weather and countdown">
+        <img data-lang-img="es" src="assets/es-menu.png" data-i18n-alt alt="FocusRest menu bar panel with greeting, live weather and countdown">
+        <img data-lang-img="fr" src="assets/fr-menu.png" data-i18n-alt alt="FocusRest menu bar panel with greeting, live weather and countdown">
+        <img data-lang-img="it" src="assets/it-menu.png" data-i18n-alt alt="FocusRest menu bar panel with greeting, live weather and countdown">
+        <img data-lang-img="nl" src="assets/nl-menu.png" data-i18n-alt alt="FocusRest menu bar panel with greeting, live weather and countdown">
+        <img data-lang-img="pt-BR" src="assets/ptbr-menu.png" data-i18n-alt alt="FocusRest menu bar panel with greeting, live weather and countdown">
       </div>
     </div>
   </div>
@@ -258,12 +268,12 @@
         <div class="card">
           <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 1 0-18c4.6 0 8 3.1 8 6.6 0 2.4-2 3.9-4.4 3.9H14a2 2 0 0 0-1.4 3.4A1.5 1.5 0 0 1 12 21z"/><circle cx="8.2" cy="9.5" r=".9"/><circle cx="12" cy="7.2" r=".9"/><circle cx="15.6" cy="9.6" r=".9"/></svg></div>
           <h3><span data-i18n>休息页个性化</span><span class="badge">PRO</span></h3>
-          <p data-i18n="i-c4">渐变 / 流光 / 自定义图片三档背景，文字颜色与页面透明度可调，延迟 / 跳过按钮随心配。</p>
+          <p data-i18n="i-c4">渐变 / 流光 / 自定义图片三档背景，文字颜色与页面透明度可调，休息音乐随段起播、曲终即止，延迟 / 跳过按钮随心配。</p>
         </div>
         <div class="card">
           <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9.2 12l2 2 3.6-4"/></svg></div>
           <h3 data-i18n>数据只存本机</h3>
-          <p data-i18n="i-c6">无账户、无服务器、无追踪 SDK。专注、短休、长休、延迟、跳过五类记录只留在你的 Mac 上，保留 180 天、随时导出 CSV；唯一出网是可选天气直连苹果天气与地图服务。</p>
+          <p data-i18n="i-c6">无账户、无服务器、无追踪 SDK。专注、短休、长休、延迟、跳过五类记录只留在你的 Mac 上，保留 180 天、随时导出 Excel；唯一出网是可选天气直连苹果天气与地图服务。</p>
         </div>
       </div>
       <p class="grid-note" data-i18n="i-free-note">免费版同样包含：休眠与锁屏自动暂停、每次休息轮换护眼提示、开机自启与菜单栏一键控制。</p>
@@ -282,13 +292,21 @@
           <li data-i18n>长时间离开 · 空闲自动暂停，回来自动继续</li>
           <li data-i18n>全景统计 · 昨日 / 本周 / 本月 / 上月，健康趋势一目了然</li>
           <li data-i18n>天气随行 · 搜索选城、不动用定位权限；流光背景随阴晴昼夜自动调色</li>
-          <li data-i18n>到点想再战一会儿？延迟几分钟，或跳过这次休息</li>
+          <li data-i18n>到点想再战一会儿？延迟几分钟、跳过这次休息，或选一首音乐，曲终即回专注</li>
         </ul>
         <p class="buy-note" data-i18n="i-pro-buy">月付或年付订阅，新用户首 7 天免费；也可一次性终身买断。支付与取消均由 App Store 完成。</p>
       </div>
       <div class="shot">
         <img data-lang-img="zh" src="assets/cn-break-night.png" data-i18n-alt alt="全屏休息遮罩：流光背景随天气自动调色，左上角天气胶囊、底部延迟与跳过">
         <img data-lang-img="en" src="assets/en-break-night.png" data-i18n-alt alt="Full-screen break overlay with aurora backdrop and weather capsule">
+        <img data-lang-img="ja" src="assets/ja-break-night.png" data-i18n-alt alt="Full-screen break overlay with aurora backdrop and weather capsule">
+        <img data-lang-img="ko" src="assets/ko-break-night.png" data-i18n-alt alt="Full-screen break overlay with aurora backdrop and weather capsule">
+        <img data-lang-img="de" src="assets/de-break-night.png" data-i18n-alt alt="Full-screen break overlay with aurora backdrop and weather capsule">
+        <img data-lang-img="es" src="assets/es-break-night.png" data-i18n-alt alt="Full-screen break overlay with aurora backdrop and weather capsule">
+        <img data-lang-img="fr" src="assets/fr-break-night.png" data-i18n-alt alt="Full-screen break overlay with aurora backdrop and weather capsule">
+        <img data-lang-img="it" src="assets/it-break-night.png" data-i18n-alt alt="Full-screen break overlay with aurora backdrop and weather capsule">
+        <img data-lang-img="nl" src="assets/nl-break-night.png" data-i18n-alt alt="Full-screen break overlay with aurora backdrop and weather capsule">
+        <img data-lang-img="pt-BR" src="assets/ptbr-break-night.png" data-i18n-alt alt="Full-screen break overlay with aurora backdrop and weather capsule">
       </div>
     </div>
   </section>
@@ -303,8 +321,16 @@
       <div class="gallery">
         <figure>
           <div class="frame">
-            <img data-lang-img="zh" src="assets/cn-basic.png" data-i18n-alt alt="基础设置：短休息与长休息">
-            <img data-lang-img="en" src="assets/en-basic.png" data-i18n-alt alt="Basic settings: short and long breaks">
+            <img data-lang-img="zh" src="assets/cn-basic.png" data-i18n-alt alt="基础设置：场景预设与短/长休息节奏">
+            <img data-lang-img="en" src="assets/en-basic.png" data-i18n-alt alt="Basic settings: scene presets and break rhythm">
+            <img data-lang-img="ja" src="assets/ja-basic.png" data-i18n-alt alt="Basic settings: scene presets and break rhythm">
+            <img data-lang-img="ko" src="assets/ko-basic.png" data-i18n-alt alt="Basic settings: scene presets and break rhythm">
+            <img data-lang-img="de" src="assets/de-basic.png" data-i18n-alt alt="Basic settings: scene presets and break rhythm">
+            <img data-lang-img="es" src="assets/es-basic.png" data-i18n-alt alt="Basic settings: scene presets and break rhythm">
+            <img data-lang-img="fr" src="assets/fr-basic.png" data-i18n-alt alt="Basic settings: scene presets and break rhythm">
+            <img data-lang-img="it" src="assets/it-basic.png" data-i18n-alt alt="Basic settings: scene presets and break rhythm">
+            <img data-lang-img="nl" src="assets/nl-basic.png" data-i18n-alt alt="Basic settings: scene presets and break rhythm">
+            <img data-lang-img="pt-BR" src="assets/ptbr-basic.png" data-i18n-alt alt="Basic settings: scene presets and break rhythm">
           </div>
           <figcaption data-i18n>基础设置 · 节奏完全由你定</figcaption>
         </figure>
@@ -312,6 +338,14 @@
           <div class="frame">
             <img data-lang-img="zh" src="assets/cn-advanced.png" data-i18n-alt alt="高级设置：休息页内容、延迟与跳过">
             <img data-lang-img="en" src="assets/en-advanced.png" data-i18n-alt alt="Advanced settings: break page content, delay and skip">
+            <img data-lang-img="ja" src="assets/ja-advanced.png" data-i18n-alt alt="Advanced settings: break page content, delay and skip">
+            <img data-lang-img="ko" src="assets/ko-advanced.png" data-i18n-alt alt="Advanced settings: break page content, delay and skip">
+            <img data-lang-img="de" src="assets/de-advanced.png" data-i18n-alt alt="Advanced settings: break page content, delay and skip">
+            <img data-lang-img="es" src="assets/es-advanced.png" data-i18n-alt alt="Advanced settings: break page content, delay and skip">
+            <img data-lang-img="fr" src="assets/fr-advanced.png" data-i18n-alt alt="Advanced settings: break page content, delay and skip">
+            <img data-lang-img="it" src="assets/it-advanced.png" data-i18n-alt alt="Advanced settings: break page content, delay and skip">
+            <img data-lang-img="nl" src="assets/nl-advanced.png" data-i18n-alt alt="Advanced settings: break page content, delay and skip">
+            <img data-lang-img="pt-BR" src="assets/ptbr-advanced.png" data-i18n-alt alt="Advanced settings: break page content, delay and skip">
           </div>
           <figcaption><span data-i18n>高级设置</span> <span class="badge">PRO</span> · <span data-i18n>延迟、跳过与休息页样式</span></figcaption>
         </figure>
@@ -319,13 +353,29 @@
           <div class="frame">
             <img data-lang-img="zh" src="assets/cn-general.png" data-i18n-alt alt="通用设置：开机自启、语言、天气与智能暂停">
             <img data-lang-img="en" src="assets/en-general.png" data-i18n-alt alt="General settings: launch at login, language, weather and smart pause">
+            <img data-lang-img="ja" src="assets/ja-general.png" data-i18n-alt alt="General settings: launch at login, language, weather and smart pause">
+            <img data-lang-img="ko" src="assets/ko-general.png" data-i18n-alt alt="General settings: launch at login, language, weather and smart pause">
+            <img data-lang-img="de" src="assets/de-general.png" data-i18n-alt alt="General settings: launch at login, language, weather and smart pause">
+            <img data-lang-img="es" src="assets/es-general.png" data-i18n-alt alt="General settings: launch at login, language, weather and smart pause">
+            <img data-lang-img="fr" src="assets/fr-general.png" data-i18n-alt alt="General settings: launch at login, language, weather and smart pause">
+            <img data-lang-img="it" src="assets/it-general.png" data-i18n-alt alt="General settings: launch at login, language, weather and smart pause">
+            <img data-lang-img="nl" src="assets/nl-general.png" data-i18n-alt alt="General settings: launch at login, language, weather and smart pause">
+            <img data-lang-img="pt-BR" src="assets/ptbr-general.png" data-i18n-alt alt="General settings: launch at login, language, weather and smart pause">
           </div>
           <figcaption data-i18n>通用设置 · 开机自启与六种界面语言</figcaption>
         </figure>
         <figure>
           <div class="frame">
-            <img data-lang-img="zh" src="assets/cn-stats.png" data-i18n-alt alt="数据统计：专注与休息计数、时段分布">
-            <img data-lang-img="en" src="assets/en-stats.png" data-i18n-alt alt="Statistics: focus and break counts with time-of-day chart">
+            <img data-lang-img="zh" src="assets/cn-stats.png" data-i18n-alt alt="数据统计：专注与休息计数、时段分布、一键导出 Excel">
+            <img data-lang-img="en" src="assets/en-stats.png" data-i18n-alt alt="Statistics: focus and break counts, time-of-day chart, one-tap Excel export">
+            <img data-lang-img="ja" src="assets/ja-stats.png" data-i18n-alt alt="Statistics: focus and break counts, time-of-day chart, one-tap Excel export">
+            <img data-lang-img="ko" src="assets/ko-stats.png" data-i18n-alt alt="Statistics: focus and break counts, time-of-day chart, one-tap Excel export">
+            <img data-lang-img="de" src="assets/de-stats.png" data-i18n-alt alt="Statistics: focus and break counts, time-of-day chart, one-tap Excel export">
+            <img data-lang-img="es" src="assets/es-stats.png" data-i18n-alt alt="Statistics: focus and break counts, time-of-day chart, one-tap Excel export">
+            <img data-lang-img="fr" src="assets/fr-stats.png" data-i18n-alt alt="Statistics: focus and break counts, time-of-day chart, one-tap Excel export">
+            <img data-lang-img="it" src="assets/it-stats.png" data-i18n-alt alt="Statistics: focus and break counts, time-of-day chart, one-tap Excel export">
+            <img data-lang-img="nl" src="assets/nl-stats.png" data-i18n-alt alt="Statistics: focus and break counts, time-of-day chart, one-tap Excel export">
+            <img data-lang-img="pt-BR" src="assets/ptbr-stats.png" data-i18n-alt alt="Statistics: focus and break counts, time-of-day chart, one-tap Excel export">
           </div>
           <figcaption data-i18n>数据统计 · 只看趋势，不供你上头</figcaption>
         </figure>
@@ -375,5 +425,9 @@
 <script src="assets/lang/ko.js"></script>
 <script src="assets/lang/de.js"></script>
 <script src="assets/lang/es.js"></script>
+<script src="assets/lang/fr.js"></script>
+<script src="assets/lang/ptBR.js"></script>
+<script src="assets/lang/it.js"></script>
+<script src="assets/lang/nl.js"></script>
 </body>
 </html>
