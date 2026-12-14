@@ -3,8 +3,8 @@
 I18N.register("de", {
   /* ===== Seitentitel und Beschreibung ===== */
   "FocusRest · 专注有节，护眼有度": "FocusRest · Fokussiert arbeiten, richtig ruhen",
-  "FocusRest 是一款 macOS 菜单栏专注与护眼休息提醒 App。全屏休息遮罩、会议录屏智能暂停、实时天气与流光背景、数据只存本机。":
-    "FocusRest ist eine macOS-Menüleiste-App für Fokus und Augenschon-Pausen. Vollbild-Pausen-Overlays, intelligente Pause bei Meetings und Aufnahmen, Live-Wetter mit Aurora-Hintergrund, Daten nur auf deinem Mac.",
+  "FocusRest 是一款 macOS 菜单栏专注与护眼休息提醒 App。全屏休息遮罩、会议录屏智能暂停、实时天气、流光背景与休息音乐，数据只存本机。":
+    "FocusRest ist eine macOS-Menüleiste-App für Fokus und Augenschon-Pausen. Vollbild-Pausen-Overlays, intelligente Pause bei Meetings und Aufnahmen, Live-Wetter mit Aurora-Hintergrund, Pausenmusik, Daten nur auf deinem Mac.",
   "FocusRest 服务条款 · Terms of Service": "FocusRest Nutzungsbedingungen",
   "FocusRest 隐私政策 · Privacy Policy": "FocusRest Datenschutzrichtlinie",
 
@@ -28,9 +28,9 @@ I18N.register("de", {
   "Apple Weather 天气": "Apple Weather",
   "i-c7": "Menüleiste-Zeile und Kapsel auf der Pausenseite zeigen Live-Temperatur und Wetterlage deiner Stadt — je nach örtlicher Gepflogenheit in °C oder °F; der Aurora-Hintergrund färbt sich passend zum Wetter um.",
   "休息页个性化": "Pausenseite personalisieren",
-  "i-c4": "Verlauf, Aurora oder eigene Bilder als Hintergrund; Textfarbe und Deckkraft einstellbar, dazu Verzögerungs- und Überspringen-Button — alles mit Live-Vorschau.",
+  "i-c4": "Verlauf, Aurora oder eigene Bilder als Hintergrund; Textfarbe und Deckkraft einstellbar, Pausenmusik, die mit dem Song endet, dazu Verzögerungs- und Überspringen-Button — alles mit Live-Vorschau.",
   "数据只存本机": "Alles bleibt lokal",
-  "i-c6": "Keine Konten, keine Server, keine Tracking-SDKs. Fokus, kurze und lange Pausen, Verschiebungen und Überspringungen bleiben 180 Tage lang nur auf deinem Mac, jederzeit als CSV exportierbar; Netzwerkverkehr entsteht allein durch das optionale Wetter, das Apples Wetter- und Kartendienste direkt anspricht.",
+  "i-c6": "Keine Konten, keine Server, keine Tracking-SDKs. Fokus, kurze und lange Pausen, Verschiebungen und Überspringungen bleiben 180 Tage lang nur auf deinem Mac, jederzeit als Excel-Datei exportierbar; Netzwerkverkehr entsteht allein durch das optionale Wetter, das Apples Wetter- und Kartendienste direkt anspricht.",
   "i-free-note": "Auch die Gratisversion kann: Auto-Pause bei Ruhezustand und Sperre, frischer Augentipp bei jeder Pause, Autostart und Ein-Klick-Steuerung in der Menüleiste.",
   "该停的时候停，": "Pünktlich pausieren,",
   "不该停的时候绝不打扰。": "nie im falschen Moment stören.",
@@ -40,7 +40,7 @@ I18N.register("de", {
   "长时间离开 · 空闲自动暂停，回来自动继续": "Lange abwesend · Auto-Pause bei Leerlauf, weiter bei Rückkehr",
   "全景统计 · 昨日 / 本周 / 本月 / 上月，健康趋势一目了然": "Rundum-Statistik · gestern / diese Woche / dieser Monat / letzter Monat — Gesundheitstrends auf einen Blick",
   "天气随行 · 搜索选城、不动用定位权限；流光背景随阴晴昼夜自动调色": "Wetter inklusive · Stadt per Suche wählen, ohne Ortungsdienste; der Aurora-Hintergrund stimmt seine Farben auf Sonne, Regen, Tag und Nacht ab",
-  "到点想再战一会儿？延迟几分钟，或跳过这次休息": "Noch kurz weiter? Pause um Minuten verschieben oder überspringen",
+  "到点想再战一会儿？延迟几分钟、跳过这次休息，或选一首音乐，曲终即回专注": "Noch kurz weiter? Pause verschieben, überspringen oder mit einem Song zurück zum Fokus",
   "i-pro-buy": "Monats- oder Jahresabo mit 7 Gratis-Tagen für Neukunden – oder einmaliger Lifetime-Kauf. Bezahlung und Kündigung laufen vollständig über den App Store.",
   "简约，是认真的克制": "Einfachheit, ernst genommen",
   "i-gal-lead": "Von der Menüleiste über Einstellungen und Statistiken bis „Info“ — jeder Bildschirm behält nur das Nötigste. Die Vorschau nutzt dasselbe Layout wie die echte Pause: was du siehst, bekommst du.",
@@ -115,7 +115,7 @@ I18N.register("de", {
   "四、开机自动启动": "4. Autostart beim Anmelden",
   "p-login": "Falls du es aktivierst, meldet sich die App über Apples offizielles Anmeldeobjekt-Verzeichnis (Systemeinstellungen → Allgemein → Anmeldeobjekte) und kann jederzeit in der App oder dort deaktiviert und entfernt werden.",
   "五、数据删除": "5. Löschen von Daten",
-  "p-delete": "Deinstallierst du FocusRest, werden alle lokal gespeicherten Einstellungen und Statistiken gelöscht; jederzeit kannst du sie auch als CSV exportieren und selbst verwahren. Da der Entwickler keinerlei deine Daten besitzt, gibt es auf keinem Server etwas zu löschen — wir haben schlicht nichts von dir.",
+  "p-delete": "Deinstallierst du FocusRest, werden alle lokal gespeicherten Einstellungen und Statistiken gelöscht; jederzeit kannst du sie auch als Excel-Datei exportieren und selbst verwahren. Da der Entwickler keinerlei deine Daten besitzt, gibt es auf keinem Server etwas zu löschen — wir haben schlicht nichts von dir.",
   "六、儿童隐私": "6. Datenschutz für Kinder",
   "p-child": "Die App ist ein allgemeines Produktivitätstool, nicht für Kinder unter 13 bestimmt und erhebt keinerlei Nutzerdaten.",
   "七、政策更新与联系": "7. Änderungen und Kontakt",

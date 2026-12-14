@@ -3,8 +3,8 @@
 I18N.register("es", {
   /* ===== Títulos y descripciones ===== */
   "FocusRest · 专注有节，护眼有度": "FocusRest · Concéntrate, descansa de verdad",
-  "FocusRest 是一款 macOS 菜单栏专注与护眼休息提醒 App。全屏休息遮罩、会议录屏智能暂停、实时天气与流光背景、数据只存本机。":
-    "FocusRest es una app de la barra de menús de macOS para concentrarte y cuidar tu vista con recordatorios de descanso. Pausas a pantalla completa, pausa inteligente en reuniones y grabaciones, tiempo en directo y fondos Aurora, datos solo en tu Mac.",
+  "FocusRest 是一款 macOS 菜单栏专注与护眼休息提醒 App。全屏休息遮罩、会议录屏智能暂停、实时天气、流光背景与休息音乐，数据只存本机。":
+    "FocusRest es una app de la barra de menús de macOS para concentrarte y cuidar tu vista con recordatorios de descanso. Pausas a pantalla completa, pausa inteligente en reuniones y grabaciones, tiempo en directo, fondos Aurora y música de descanso, datos solo en tu Mac.",
   "FocusRest 服务条款 · Terms of Service": "FocusRest Términos de servicio",
   "FocusRest 隐私政策 · Privacy Policy": "FocusRest Política de privacidad",
 
@@ -28,9 +28,9 @@ I18N.register("es", {
   "Apple Weather 天气": "Apple Weather",
   "i-c7": "Una línea en la barra de menús y una cápsula en la pausa muestran en directo la temperatura y el estado de tu ciudad, en °C o °F según la costumbre local; el fondo Aurora se recolorea según el tiempo.",
   "休息页个性化": "Personaliza tu descanso",
-  "i-c4": "Fondo degradado, Aurora o con tus propias imágenes; color y opacidad ajustables, y botones de aplazar u omitir — todo con vista previa en vivo.",
+  "i-c4": "Fondo degradado, Aurora o con tus propias imágenes; color y opacidad ajustables, música de descanso que termina con la canción y botones de aplazar u omitir — todo con vista previa en vivo.",
   "数据只存本机": "Todo se queda en tu Mac",
-  "i-c6": "Sin cuentas, sin servidores, sin SDKs de rastreo. Los cinco registros —concentración, pausas cortas y largas, aplazamientos y omisiones— se quedan 180 días solo en tu Mac y se exportan a CSV cuando quieras; lo único que usa red es el tiempo (opcional), hablando en directo con los servicios meteorológicos y de mapas de Apple.",
+  "i-c6": "Sin cuentas, sin servidores, sin SDKs de rastreo. Los cinco registros —concentración, pausas cortas y largas, aplazamientos y omisiones— se quedan 180 días solo en tu Mac y se exportan a Excel cuando quieras; lo único que usa red es el tiempo (opcional), hablando en directo con los servicios meteorológicos y de mapas de Apple.",
   "i-free-note": "La versión gratuita también incluye: pausa automática al suspender o bloquear, un consejo visual distinto en cada descanso, inicio automático y control a un toque desde la barra de menús.",
   "该停的时候停，": "Descansa a tiempo,",
   "不该停的时候绝不打扰。": "sin interrumpir en el peor momento.",
@@ -40,7 +40,7 @@ I18N.register("es", {
   "长时间离开 · 空闲自动暂停，回来自动继续": "Ausente un rato · pausa automática por inactividad, retoma al volver",
   "全景统计 · 昨日 / 本周 / 本月 / 上月，健康趋势一目了然": "Estadísticas completas · ayer / esta semana / este mes / mes pasado, tendencias de salud de un vistazo",
   "天气随行 · 搜索选城、不动用定位权限；流光背景随阴晴昼夜自动调色": "El tiempo contigo · eliges ciudad buscándola, sin usar la ubicación; el fondo Aurora ajusta sus colores al sol, la lluvia y la noche",
-  "到点想再战一会儿？延迟几分钟，或跳过这次休息": "¿Un ratito más? Aplaza unos minutos u omite este descanso",
+  "到点想再战一会儿？延迟几分钟、跳过这次休息，或选一首音乐，曲终即回专注": "¿Un ratito más? Aplaza, omite el descanso o vuelve a concentrarte cuando termine la canción",
   "i-pro-buy": "Suscripción mensual o anual con los 7 primeros días gratis para nuevos clientes, o compra única de por vida. El pago y la cancelación los gestiona por completo la App Store.",
   "简约，是认真的克制": "La simplicidad, tomada en serio",
   "i-gal-lead": "De la barra de menús a ajustes, estadísticas e «Información»: cada pantalla se queda solo con lo esencial. La vista previa usa la misma composición que la pausa real, así ves exactamente lo que obtendrás.",
@@ -115,7 +115,7 @@ I18N.register("es", {
   "四、开机自动启动": "4. Apertura automática al iniciar",
   "p-login": "Si lo activas, la app se registra mediante el mecanismo oficial de elementos de inicio de sesión de macOS (Ajustes del Sistema → General → Elementos de inicio) y puedes desactivarla y quitarla cuando quieras desde la app o desde los ajustes.",
   "五、数据删除": "5. Eliminación de datos",
-  "p-delete": "Desinstalar FocusRest borra todos los ajustes y estadísticas guardados en tu Mac; además puedes exportar tus datos a CSV cuando quieras y conservarlos tú mismo. Como el desarrollador no posee ninguno de tus datos, no hay datos de servidor que borrar — no tenemos nada tuyo.",
+  "p-delete": "Desinstalar FocusRest borra todos los ajustes y estadísticas guardados en tu Mac; además puedes exportar tus datos a Excel cuando quieras y conservarlos tú mismo. Como el desarrollador no posee ninguno de tus datos, no hay datos de servidor que borrar — no tenemos nada tuyo.",
   "六、儿童隐私": "6. Privacidad infantil",
   "p-child": "La app es una herramienta de productividad general, no está pensada para menores de 13 años y no recopila datos de usuarios.",
   "七、政策更新与联系": "7. Cambios y contacto",

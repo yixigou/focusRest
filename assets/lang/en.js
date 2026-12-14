@@ -3,8 +3,8 @@
 I18N.register("en", {
   /* ===== 页面标题与描述 ===== */
   "FocusRest · 专注有节，护眼有度": "FocusRest · Focus deeply. Rest properly.",
-  "FocusRest 是一款 macOS 菜单栏专注与护眼休息提醒 App。全屏休息遮罩、会议录屏智能暂停、实时天气与流光背景、数据只存本机。":
-    "FocusRest is a macOS menu-bar app for focus sessions and eye-care break reminders. Full-screen break overlays, smart pause during meetings and recordings, live weather with aurora backdrops, and data stored only on your Mac.",
+  "FocusRest 是一款 macOS 菜单栏专注与护眼休息提醒 App。全屏休息遮罩、会议录屏智能暂停、实时天气、流光背景与休息音乐，数据只存本机。":
+    "FocusRest is a macOS menu-bar app for focus sessions and eye-care break reminders. Full-screen break overlays, smart pause during meetings and recordings, live weather with aurora backdrops, break music, and data stored only on your Mac.",
   "FocusRest 服务条款 · Terms of Service": "FocusRest Terms of Service",
   "FocusRest 隐私政策 · Privacy Policy": "FocusRest Privacy Policy",
 
@@ -28,9 +28,9 @@ I18N.register("en", {
   "Apple Weather 天气": "Apple Weather",
   "i-c7": "One quiet menu-bar line and a capsule on the break page show your city's temperature and conditions live — in °C or °F, the way locals read them — while the aurora backdrop recolors itself to match the weather.",
   "休息页个性化": "Personalised break screen",
-  "i-c4": "Gradient, aurora, or your own images as backgrounds; text colour and page opacity adjustable, plus delay and skip controls — all with live preview.",
+  "i-c4": "Gradient, aurora, or your own images as backgrounds; text colour and page opacity adjustable, break music that ends with the track, plus delay and skip controls — all with live preview.",
   "数据只存本机": "Everything stays local",
-  "i-c6": "No accounts, no servers, no tracking SDKs. Focus, short and long breaks, delays and skips stay on your Mac for 180 days, exportable to CSV anytime; the only network use is the optional Weather feature, talking directly to Apple's weather and Maps services.",
+  "i-c6": "No accounts, no servers, no tracking SDKs. Focus, short and long breaks, delays and skips stay on your Mac for 180 days, exportable to Excel anytime; the only network use is the optional Weather feature, talking directly to Apple's weather and Maps services.",
   "i-free-note": "Also in the free version: auto-pause on sleep and screen lock, a fresh eye-care tip each break, launch at login and one-tap menu-bar control.",
   "该停的时候停，": "Rest on time.",
   "不该停的时候绝不打扰。": "Never at the wrong moment.",
@@ -40,7 +40,7 @@ I18N.register("en", {
   "长时间离开 · 空闲自动暂停，回来自动继续": "Away from desk · idle auto-pause, resumes when you return",
   "全景统计 · 昨日 / 本周 / 本月 / 上月，健康趋势一目了然": "Full-scope stats · yesterday / this week / this month / last month — health trends at a glance",
   "天气随行 · 搜索选城、不动用定位权限；流光背景随阴晴昼夜自动调色": "Weather along for the ride · pick a city by search, no location access; the aurora backdrop shifts palette with sun, rain, and night",
-  "到点想再战一会儿？延迟几分钟，或跳过这次休息": "Five more minutes — literally: delay a break, or skip it",
+  "到点想再战一会儿？延迟几分钟、跳过这次休息，或选一首音乐，曲终即回专注": "Five more minutes — literally: delay a break, skip it, or let a track ring you back to focus",
   "i-pro-buy": "Monthly or yearly subscription with the first 7 days free for new customers, or a one-time lifetime purchase — billed and cancellable entirely through the App Store.",
   "简约，是认真的克制": "Simplicity, taken seriously",
   "i-gal-lead": "From the menu bar to settings, statistics and about — every screen keeps only what's necessary. Settings previews render the real break page itself, so what you see is exactly what you get.",
@@ -107,7 +107,7 @@ I18N.register("en", {
   "四、开机自动启动": "4. Launch at login",
   "p-login": "If you enable it, the app registers itself through Apple's official login-item mechanism (System Settings → General → Login Items) and can be removed at any time from the app or System Settings.",
   "五、数据删除": "5. Data deletion",
-  "p-delete": "Uninstalling FocusRest removes all preferences and statistics stored on your Mac; you can also export your data as CSV at any time and keep it yourself. Because the developer holds none of your data, there is nothing on any server to delete — there isn't.",
+  "p-delete": "Uninstalling FocusRest removes all preferences and statistics stored on your Mac; you can also export your data as an Excel file at any time and keep it yourself. Because the developer holds none of your data, there is nothing on any server to delete — there isn't.",
   "六、儿童隐私": "6. Children's privacy",
   "p-child": "FocusRest is a general productivity tool, not directed at children under 13, and collects no user data.",
   "七、政策更新与联系": "7. Changes and contact",
