@@ -4,9 +4,9 @@
  * - 以简体中文原文作键（短文案用空 data-i18n 自动取元素文本，
  *   长段落用显式短键），缺译运行时回退中文原文；
  * - 优先级：URL ?lang= > localStorage 上次选择 > 浏览器系统语言 > 简体；
- * - 截图分语出图：cn/en 由 data-lang-img + i18n.css 按 html[lang] 显隐；
- *   ja/ko/de/es/fr/it/nl/pt-BR 有自有截图，apply() 逐槽切换——槽内没有该语种图
- *   或语言是繁中时，回退显示 en 图；均不经过字典；
+ * - 截图分语出图：cn/en 由 data-lang-img + i18n.css 按 html[lang] 显隐（en 兼作缺图时的
+ *   回退图）；zh-Hant/ja/ko/de/es/fr/it/nl/pt-BR 有自有截图，apply() 逐槽切换——
+ *   槽内没有该语种图时回退显示 en 图；均不经过字典；
  * - App Store 下载链接按语言分区的原理相同：[data-store-link] 在 apply() 里
  *   改写 href（简体中文 → 国区，其余 → 美区），不经过字典。
  * ============================================================= */
@@ -161,10 +161,11 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-store-link]"), function (el) {
       el.href = current === "zh-Hans" ? APP_URL_CN : APP_URL_US;
     });
-    // 截图逐槽切换（ja/ko/de/es/fr/it/nl/pt-BR 自有图）：i18n.css 里这八类图默认 !important 全藏，
-    // 这里只给「当前语言且该槽有图」的那张顶内联 !important display:block——
+    // 截图逐槽切换（zh-Hant/ja/ko/de/es/fr/it/nl/pt-BR 自有图）：i18n.css 里这些图默认
+    // !important 全藏，这里只给「当前语言且该槽有图」的那张顶内联 !important display:block——
     // 内联 !important 才能赢过作者样式表的 !important；其余情况清内联交回 CSS。
-    var OWN_IMG = { ja: 1, ko: 1, de: 1, es: 1, fr: 1, it: 1, nl: 1, "pt-BR": 1 };
+    // ⚠ en 刻意不进本表：它是 CSS 兼管的默认回退图，当成自有图处理会在英文态把自己的图藏掉。
+    var OWN_IMG = { ja: 1, ko: 1, de: 1, es: 1, fr: 1, it: 1, nl: 1, "pt-BR": 1, "zh-Hant": 1 };
     Array.prototype.forEach.call(document.querySelectorAll("[data-lang-img]"), function (el) {
       var code = el.getAttribute("data-lang-img");
       if (!OWN_IMG[code] && code !== "en") return; // zh 显隐仍由 CSS 按 html[lang] 处理
