@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FocusRest 使用手册 · User Guide</title>
+<meta name="description" content="FocusRest 使用手册：菜单栏面板、六个设置页、全屏休息遮罩、智能暂停、休息音乐、天气、数据统计与常见问题，逐项说明免费版与 Pro 的分工。">
+<link rel="icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/i18n.css">
+<style>
+  :root {
+    --bg: #fbfdfc;
+    --bg-soft: #f2f8f5;
+    --text: #1d2b26;
+    --secondary: #5c6f68;
+    --faint: #8aa099;
+    --mint: #47a38f;          /* mintDark */
+    --mint-strong: #2e8b76;
+    --mint-soft: #6bccb8;     /* mintPrimary */
+    --hairline: #e2ebe7;
+    --card: #ffffff;
+    --shadow: 0 18px 50px -18px rgba(29, 60, 48, .22);
+    --radius: 18px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121815;
+      --bg-soft: #171f1b;
+      --text: #e6ede9;
+      --secondary: #9db0a8;
+      --faint: #7c8f88;
+      --mint: #56c79c;
+      --mint-strong: #7ad7b4;
+      --mint-soft: #3f8f7a;
+      --hairline: #26332d;
+      --card: #1b2320;
+      --shadow: 0 18px 50px -18px rgba(0, 0, 0, .55);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.75 -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+          "Helvetica Neue", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- 顶栏 ---------- */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .nav { max-width: 1080px; margin: 0 auto; padding: 0 28px; height: 64px; display: flex; align-items: center; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; color: var(--text); text-decoration: none; }
+  .brand .brand-logo { width: 26px; height: 26px; display: block; }
+  .nav .where { color: var(--mint-strong); font-size: 13.5px; font-weight: 600; margin-left: 6px; }
+  .nav .grow { flex: 1; }
+
+  /* ---------- 页头 ---------- */
+  .doc-head { padding: 72px 0 34px; border-bottom: 1px solid var(--hairline); }
+  .kicker { color: var(--mint); font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+  h1 { margin: 10px 0 12px; font-size: clamp(30px, 4vw, 44px); font-weight: 800; line-height: 1.2; letter-spacing: -.015em; }
+  .meta { color: var(--faint); font-size: 14px; }
+  .lead { margin: 22px 0 0; max-width: 720px; color: var(--secondary); font-size: 17px; }
+
+  /* ---------- 正文骨架：左目录 + 右章节 ---------- */
+  .doc { display: grid; grid-template-columns: 226px 1fr; gap: 60px; padding: 44px 28px 20px; align-items: start; }
+  .toc { position: sticky; top: 92px; align-self: start; }
+  .toc h2 { margin: 0 0 12px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+  .toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--hairline); }
+  .toc li { margin: 0; }
+  .toc a {
+    display: block; padding: 7px 0 7px 16px; margin-left: -1px;
+    border-left: 2px solid transparent;
+    color: var(--secondary); text-decoration: none; font-size: 14px; line-height: 1.5;
+    transition: color .2s, border-color .2s;
+  }
+  .toc a:hover { color: var(--text); border-left-color: var(--mint-soft); }
+  .toc a.active { color: var(--text); border-left-color: var(--mint); }
+  .toc a.active .no { color: var(--mint); }
+  .toc a .no { color: var(--faint); font-variant-numeric: tabular-nums; margin-right: 8px; }
+
+  article { min-width: 0; }
+  section { padding: 8px 0 46px; scroll-margin-top: 88px; }
+  section + section { border-top: 1px solid var(--hairline); }
+  h2.sec { margin: 26px 0 10px; font-size: clamp(22px, 2.6vw, 28px); font-weight: 800; letter-spacing: -.01em; }
+  h3 { margin: 30px 0 10px; font-size: 16.5px; font-weight: 700; }
+  .sec-lead { margin: 0 0 6px; color: var(--secondary); font-size: 16px; }
+  p { margin: 12px 0; }
+  ul { margin: 10px 0; padding-left: 20px; }
+  li { margin: 8px 0; }
+  li::marker { color: var(--mint); }
+  strong { font-weight: 700; }
+  .badge {
+    display: inline-block; vertical-align: 3px; margin-left: 8px;
+    font-size: 11px; font-weight: 700; letter-spacing: .04em; color: var(--mint-strong);
+    background: color-mix(in srgb, var(--mint) 14%, transparent);
+    border-radius: 999px; padding: 2px 9px;
+  }
+  kbd, .k { font: inherit; font-weight: 600; color: var(--text); }
+
+  /* ---------- 三步 ---------- */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 24px 0 6px; }
+  .step { background: var(--card); border: 1px solid var(--hairline); border-radius: var(--radius); padding: 22px 20px; }
+  .step .n {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 999px; margin-bottom: 12px;
+    background: color-mix(in srgb, var(--mint) 14%, transparent); color: var(--mint-strong);
+    font-size: 13.5px; font-weight: 700;
+  }
+  .step h3 { margin: 0 0 6px; font-size: 15.5px; }
+  .step p { margin: 0; color: var(--secondary); font-size: 14px; line-height: 1.7; }
+  @media (max-width: 780px) { .steps { grid-template-columns: 1fr; } }
+
+  /* ---------- 提示条 ---------- */
+  .tip {
+    margin: 20px 0 0; padding: 16px 20px; border-radius: 14px;
+    background: color-mix(in srgb, var(--mint) 7%, transparent);
+    border: 1px solid var(--hairline); color: var(--secondary); font-size: 14.5px;
+  }
+  .tip b { color: var(--text); }
+
+  /* ---------- 截图 ---------- */
+  figure.shot { margin: 24px 0 0; }
+  figure.shot .frame {
+    border-radius: var(--radius); overflow: hidden; border: 1px solid var(--hairline);
+    box-shadow: var(--shadow); background: var(--card);
+  }
+  figure.shot img { width: 100%; display: block; }
+  figure.shot figcaption { color: var(--faint); font-size: 13.5px; margin-top: 10px; text-align: center; }
+
+  /* ---------- FAQ ---------- */
+  details {
+    background: var(--card); border: 1px solid var(--hairline); border-radius: 14px;
+    padding: 0 20px; margin: 12px 0;
+  }
+  details summary {
+    cursor: pointer; list-style: none; padding: 16px 0; font-weight: 700; font-size: 15.5px;
+    display: flex; align-items: baseline; gap: 12px;
+  }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::before { content: "+"; color: var(--mint); font-weight: 700; flex: none; }
+  details[open] summary::before { content: "–"; }
+  details[open] summary { border-bottom: 1px solid var(--hairline); }
+  details p { margin: 14px 0 18px; color: var(--secondary); font-size: 15px; }
+  details p .a { color: var(--text); }
+
+  .links { margin: 22px 0 0; display: flex; gap: 22px; flex-wrap: wrap; }
+  .links a { color: var(--mint-strong); text-decoration: none; font-size: 14.5px; font-weight: 600; }
+  .links a:hover { text-decoration: underline; }
+  .mail { color: var(--mint-strong); font-weight: 600; text-decoration: none; }
+  .mail:hover { text-decoration: underline; }
+  .btn-store {
+    display: inline-flex; align-items: center; gap: 12px; text-decoration: none; margin-top: 26px;
+    background: var(--text); color: var(--bg); border-radius: 14px; padding: 12px 24px; font-weight: 600;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn-store:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .btn-store .small { display: block; font-size: 11px; font-weight: 400; opacity: .7; line-height: 1.2; }
+  .btn-store .big { display: block; font-size: 16px; line-height: 1.25; }
+  .btn-store svg { width: 22px; height: 22px; fill: currentColor; }
+
+  footer { border-top: 1px solid var(--hairline); padding: 34px 0 46px; margin-top: 40px; }
+  .foot { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; color: var(--faint); font-size: 13.5px; }
+  .foot a { color: var(--secondary); text-decoration: none; }
+  .foot a:hover { color: var(--text); }
+  .foot .grow { flex: 1; }
+
+  @media (max-width: 940px) {
+    .doc { grid-template-columns: 1fr; gap: 8px; padding-top: 26px; }
+    .toc { position: static; top: auto; }
+    .toc ol { display: flex; flex-wrap: wrap; border-left: 0; gap: 4px 14px; }
+    .toc a { padding: 4px 0; border-left: 0; font-size: 13.5px; }
+    .toc a.active { color: var(--mint-strong); }   /* 窄屏无左竖线，激活只靠颜色表达 */
+    .toc a .no { margin-right: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="assets/logo.png" alt="" width="26" height="26">
+      FocusRest
+    </a>
+    <span class="where" data-i18n>使用手册</span>
+    <span class="grow"></span>
+    <div class="lang-switch" id="langSwitch" role="group" aria-label="Language / 语言"></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap doc-head">
+    <div class="kicker">FocusRest</div>
+    <h1 data-i18n>把每一段专注和休息用明白</h1>
+    <div class="meta" data-i18n="m-meta">适用于 FocusRest 1.0 系列 · macOS 14 及以上 · 11 种界面语言</div>
+    <p class="lead" data-i18n="m-lead">FocusRest 只有两个界面：菜单栏里的面板，和到点盖住屏幕的休息页。这份手册按你实际使用的顺序讲一遍——怎么开始、每页设置是什么意思、免费版和 Pro 各自管到哪，最后是常见问题。</p>
+  </div>
+
+  <div class="wrap doc">
+    <aside class="toc">
+      <h2 data-i18n>目录</h2>
+      <ol>
+        <li><a href="#start"><span class="no">01</span><span data-i18n>快速上手</span></a></li>
+        <li><a href="#panel"><span class="no">02</span><span data-i18n>菜单栏面板</span></a></li>
+        <li><a href="#general"><span class="no">03</span><span data-i18n>通用设置</span></a></li>
+        <li><a href="#focus"><span class="no">04</span><span data-i18n>专注设置</span></a></li>
+        <li><a href="#pause"><span class="no">05</span><span data-i18n>智能暂停</span></a></li>
+        <li><a href="#break"><span class="no">06</span><span data-i18n>休息设置</span></a></li>
+        <li><a href="#overlay"><span class="no">07</span><span data-i18n>休息遮罩</span></a></li>
+        <li><a href="#stats"><span class="no">08</span><span data-i18n>数据统计</span></a></li>
+        <li><a href="#pro"><span class="no">09</span><span data-i18n>Pro 与订阅</span></a></li>
+        <li><a href="#faq"><span class="no">10</span><span data-i18n>常见问题</span></a></li>
+      </ol>
+    </aside>
+
+    <article>
+
+      <!-- ==================== 01 快速上手 ==================== -->
+      <section id="start">
+        <h2 class="sec" data-i18n>快速上手</h2>
+        <p class="sec-lead" data-i18n="m-start-lead">FocusRest 住在屏幕右上角的菜单栏里：没有主窗口、没有 Dock 图标，也不出现在 ⌘Tab 列表中。装好之后走这三步就够了。</p>
+        <div class="steps">
+          <div class="step">
+            <span class="n">1</span>
+            <h3 data-i18n>打开面板</h3>
+            <p data-i18n="m-step1">点菜单栏上的 FocusRest 图标，面板会挂在图标下方，倒计时就在正中间。</p>
+          </div>
+          <div class="step">
+            <span class="n">2</span>
+            <h3 data-i18n>调好节奏</h3>
+            <p data-i18n="m-step2">面板底部点「设置」，在「专注设置」里定下专注与休息的时长，然后点「保存」。设置窗开着时 App 会临时出现 Dock 图标，关掉后回到纯菜单栏状态。</p>
+          </div>
+          <div class="step">
+            <span class="n">3</span>
+            <h3 data-i18n>等第一次休息</h3>
+            <p data-i18n="m-step3">想马上看看效果，就把专注时长设成 1 分钟、休息时长设成 20 秒，保存后很快就会经历一次全屏休息遮罩。</p>
+          </div>
+        </div>
+        <p class="tip" data-i18n-html="m-start-tip"><b>不需要任何权限。</b>FocusRest 没有账号体系，安装后不会弹任何授权请求；开机自动启动默认关闭，界面语言默认为跟随系统。</p>
+        <h3 data-i18n>计时是怎么走的</h3>
+        <p data-i18n="m-start-cycle">专注一段 → 短休息一次，如此反复；每完成设定次数的短休息后，下一段专注会改用更长的节奏，结束时给你一次长休息。所有数字都能在「专注设置」里改。</p>
+      </section>
+
+      <!-- ==================== 02 菜单栏面板 ==================== -->
+      <section id="panel">
+        <h2 class="sec" data-i18n>菜单栏面板</h2>
+        <p class="sec-lead" data-i18n="m-panel-lead">日常你只需要这一个面板。从上到下是：问候与天气、大倒计时、状态提示、两个操作按钮、设置与退出。</p>
+        <ul>
+          <li data-i18n-html="m-panel-1"><strong>问候区副行</strong>：开了天气就显示所选城市的实时温度与天气现象，把光标移上去可看当日温度区间；没开天气则按天轮换一句鼓励语。</li>
+          <li data-i18n-html="m-panel-2"><strong>倒计时</strong>：当前这一段还剩多久。颜色即状态——正在计时是薄荷绿，任何暂停都是品牌橙。</li>
+          <li data-i18n-html="m-panel-3"><strong>状态行</strong>：正常时写「专注中」或「休息中」；被暂停时说明原因，例如「☕ 空闲中，已自动暂停」「📹 会议中，已自动暂停」「⏺ 录屏中，已自动暂停」，手动暂停则写「已暂停 · 会议中 / 其它原因」。</li>
+          <li data-i18n-html="m-panel-4"><strong>主按钮</strong>会随状态换字：待机时「开始专注」，专注中「暂停」，暂停中「继续专注」，休息中「结束休息」。</li>
+          <li data-i18n-html="m-panel-5"><strong>次级行</strong>：非休息状态是「立即休息」，进入长休息节奏那一阶段变「立即长休息」，正在休息时则是「返回专注」。</li>
+          <li data-i18n-html="m-panel-6"><strong>底部</strong>：「设置」打开设置窗；「退出」会先弹一次确认，退出后不再提醒休息、计时也会停止。</li>
+        </ul>
+        <h3 data-i18n>暂停时为什么要选原因</h3>
+        <p data-i18n="m-panel-reason">专注中点「暂停」不会立刻停表，而是先展开一张原因卡：选「会议中」表示你在开一场线下会议，这段时间会被计入会议时长统计；选「其它原因」就是普通手动暂停。两种都要你自己点「继续专注」才恢复——只有一种例外：如果中途电脑休眠或锁屏了，「会议中」会被视为这场会议已经结束，唤醒后自动接着计时。</p>
+        <figure class="shot">
+          <div class="frame">
+            <img data-lang-img="zh" src="assets/cn-menu.png" data-i18n-alt alt="FocusRest 菜单栏面板：问候、当日天气与专注倒计时">
+            <img data-lang-img="zh-Hant" src="assets/tw-menu.png" data-i18n-alt="FocusRest 菜单栏面板：问候、当日天气与专注倒计时" alt="FocusRest menu bar panel with greeting, live weather and countdown">
+            <img data-lang-img="en" src="assets/en-menu.png" data-i18n-alt="FocusRest 菜单栏面板：问候、当日天气与专注倒计时" alt="FocusRest menu bar panel with greeting, live weather and countdown">
+            <img data-lang-img="ja" src="assets/ja-menu.png" data-i18n-alt="FocusRest 菜单栏面板：问候、当日天气与专注倒计时" alt="FocusRest menu bar panel with greeting, live weather and countdown">
+            <img data-lang-img="ko" src="assets/ko-menu.png" data-i18n-alt="FocusRest 菜单栏面板：问候、当日天气与专注倒计时" alt="FocusRest menu bar panel with greeting, live weather and countdown">
+            <img data-lang-img="de" src="assets/de-menu.png" data-i18n-alt="FocusRest 菜单栏面板：问候、当日天气与专注倒计时" alt="FocusRest menu bar panel with greeting, live weather and countdown">
+            <img data-lang-img="es" src="assets/es-menu.png" data-i18n-alt="FocusRest 菜单栏面板：问候、当日天气与专注倒计时" alt="FocusRest menu bar panel with greeting, live weather and countdown">
+            <img data-lang-img="fr" src="assets/fr-menu.png" data-i18n-alt="FocusRest 菜单栏面板：问候、当日天气与专注倒计时" alt="FocusRest menu bar panel with greeting, live weather and countdown">
+            <img data-lang-img="it" src="assets/it-menu.png" data-i18n-alt="FocusRest 菜单栏面板：问候、当日天气与专注倒计时" alt="FocusRest menu bar panel with greeting, live weather and countdown">
+            <img data-lang-img="nl" src="assets/nl-menu.png" data-i18n-alt="FocusRest 菜单栏面板：问候、当日天气与专注倒计时" alt="FocusRest menu bar panel with greeting, live weather and countdown">
+            <img data-lang-img="pt-BR" src="assets/ptbr-menu.png" data-i18n-alt="FocusRest 菜单栏面板：问候、当日天气与专注倒计时" alt="FocusRest menu bar panel with greeting, live weather and countdown">
+          </div>
+          <figcaption data-i18n="m-panel-cap">菜单栏面板：问候与天气副行、倒计时、状态提示与操作按钮</figcaption>
+        </figure>
+      </section>
+
+      <!-- ==================== 03 通用设置 ==================== -->
+      <section id="general">
+        <h2 class="sec" data-i18n>通用设置</h2>
+        <p class="sec-lead" data-i18n="m-set-intro">设置窗左侧一共六个页签：通用设置、专注设置、智能暂停、休息设置、数据统计、关于。每一页改的都是草稿，点右下角「保存」才落盘；保存后立即生效，不需要重启 App。带小锁的项属于 Pro，点它会打开升级页。</p>
+        <h3 data-i18n>运行设置</h3>
+        <p data-i18n="m-gen-login">「开机自动启动」默认关闭，需要你主动打开。它使用 macOS 官方的登录项机制（系统设置 › 通用 › 登录项），随时可以在 App 内或系统设置里关掉。</p>
+        <h3 data-i18n>语言设置</h3>
+        <p data-i18n="m-gen-lang">界面语言共 11 种：简体中文、繁體中文、English、日本語、한국어、Deutsch、Español、Français、Italiano、Nederlands、Português (Brasil)。默认跟随系统，手动选完后立即生效、无需重启。</p>
+        <h3><span data-i18n>天气设置</span><span class="badge">PRO</span></h3>
+        <ul>
+          <li data-i18n="m-gen-w1">打开「显示天气」并搜索选择一座城市后，菜单栏面板与休息页就会出现它的实时温度与天气现象。</li>
+          <li data-i18n="m-gen-w2">城市完全由你手动搜索选择，FocusRest 不使用系统定位权限。常用海外城市已内置，搜「纽约」或「London」都能直接选到。</li>
+          <li data-i18n="m-gen-w3">为节省数据配额，城市每天最多修改 3 次，设置行上会显示剩余次数；次数用完的当天只保留当前城市。</li>
+          <li data-i18n="m-gen-w4">温度按所选城市的当地习惯显示（例如美国城市用 °F）；与你系统习惯不一致时会同时标出单位，避免误读。</li>
+          <li data-i18n="m-gen-w5">天气数据由 Apple Weather 提供，展示处都保留商标署名与法定数据来源页链接。</li>
+        </ul>
+        <figure class="shot">
+          <div class="frame">
+            <img data-lang-img="zh" src="assets/cn-general.png" data-i18n-alt alt="通用设置：开机自启、语言与天气设置">
+            <img data-lang-img="zh-Hant" src="assets/tw-general.png" data-i18n-alt="通用设置：开机自启、语言与天气设置" alt="General settings: launch at login, language and weather">
+            <img data-lang-img="en" src="assets/en-general.png" data-i18n-alt="通用设置：开机自启、语言与天气设置" alt="General settings: launch at login, language and weather">
+            <img data-lang-img="ja" src="assets/ja-general.png" data-i18n-alt="通用设置：开机自启、语言与天气设置" alt="General settings: launch at login, language and weather">
+            <img data-lang-img="ko" src="assets/ko-general.png" data-i18n-alt="通用设置：开机自启、语言与天气设置" alt="General settings: launch at login, language and weather">
+            <img data-lang-img="de" src="assets/de-general.png" data-i18n-alt="通用设置：开机自启、语言与天气设置" alt="General settings: launch at login, language and weather">
+            <img data-lang-img="es" src="assets/es-general.png" data-i18n-alt="通用设置：开机自启、语言与天气设置" alt="General settings: launch at login, language and weather">
+            <img data-lang-img="fr" src="assets/fr-general.png" data-i18n-alt="通用设置：开机自启、语言与天气设置" alt="General settings: launch at login, language and weather">
+            <img data-lang-img="it" src="assets/it-general.png" data-i18n-alt="通用设置：开机自启、语言与天气设置" alt="General settings: launch at login, language and weather">
+            <img data-lang-img="nl" src="assets/nl-general.png" data-i18n-alt="通用设置：开机自启、语言与天气设置" alt="General settings: launch at login, language and weather">
+            <img data-lang-img="pt-BR" src="assets/ptbr-general.png" data-i18n-alt="通用设置：开机自启、语言与天气设置" alt="General settings: launch at login, language and weather">
+          </div>
+          <figcaption data-i18n="m-gen-cap">通用设置 · 开机自启、界面语言与天气</figcaption>
+        </figure>
+      </section>
+
+      <!-- ==================== 04 专注设置 ==================== -->
+      <section id="focus">
+        <h2 class="sec" data-i18n>专注设置</h2>
+        <p class="sec-lead" data-i18n="m-focus-lead">这一页只有五个数字，决定了整套节律。出厂默认值照着「长时间盯屏的人」给的：短专注配一次 20 秒的远眺，长专注配一次 5 分钟的真正休息。</p>
+        <ul>
+          <li data-i18n-html="m-focus-1"><strong>专注时长</strong>：一段专注多少分钟。短休息节律默认 20 分钟，长休息节律默认 30 分钟。</li>
+          <li data-i18n-html="m-focus-2"><strong>休息时长</strong>：这一段专注结束后休息多久。短休息默认 20 秒，长休息默认 5 分钟。</li>
+          <li data-i18n-html="m-focus-3"><strong>触发条件</strong>：每完成几次短休息，就进入一次长休息节奏，默认 2 次。</li>
+        </ul>
+        <h3><span data-i18n>场景预设</span><span class="badge">PRO</span></h3>
+        <ul>
+          <li data-i18n="m-scene-1">场景就是「一套完整的专注节奏」。免费版只有一个「默认」场景；Pro 最多再建 5 个（总数 6 个）。</li>
+          <li data-i18n="m-scene-2">点「＋」可从内置模板开始——工作、学习、写作、娱乐，也可以「复制当前场景」再微调。</li>
+          <li data-i18n="m-scene-3">点场景标签即切换，切换会立刻按新节奏重建正在进行的这一段；同一场景内改参数再保存，则是下一段生效。</li>
+          <li data-i18n="m-scene-4">右键场景标签可以重命名或删除；「默认」场景的名称固定、不可删除，删掉正在使用的场景会自动切回「默认」。把光标停在标签上会有操作提示。</li>
+          <li data-i18n="m-scene-5">场景只保存专注设置的这五项。休息页样式、音乐、天气、智能暂停等仍是全局共用的。</li>
+        </ul>
+        <p class="tip" data-i18n-html="m-focus-tip"><b>这一页的「重置本页」</b>会把当前场景恢复成出厂默认（20 分 / 20 秒 / 30 分 / 5 分 / 2 次）并立即保存生效。</p>
+        <figure class="shot">
+          <div class="frame">
+            <img data-lang-img="zh" src="assets/cn-basic.png" data-i18n-alt alt="专注设置：场景预设与短休息、长休息节奏">
+            <img data-lang-img="zh-Hant" src="assets/tw-basic.png" data-i18n-alt="专注设置：场景预设与短休息、长休息节奏" alt="Focus settings: scene presets and break rhythm">
+            <img data-lang-img="en" src="assets/en-basic.png" data-i18n-alt="专注设置：场景预设与短休息、长休息节奏" alt="Focus settings: scene presets and break rhythm">
+            <img data-lang-img="ja" src="assets/ja-basic.png" data-i18n-alt="专注设置：场景预设与短休息、长休息节奏" alt="Focus settings: scene presets and break rhythm">
+            <img data-lang-img="ko" src="assets/ko-basic.png" data-i18n-alt="专注设置：场景预设与短休息、长休息节奏" alt="Focus settings: scene presets and break rhythm">
+            <img data-lang-img="de" src="assets/de-basic.png" data-i18n-alt="专注设置：场景预设与短休息、长休息节奏" alt="Focus settings: scene presets and break rhythm">
+            <img data-lang-img="es" src="assets/es-basic.png" data-i18n-alt="专注设置：场景预设与短休息、长休息节奏" alt="Focus settings: scene presets and break rhythm">
+            <img data-lang-img="fr" src="assets/fr-basic.png" data-i18n-alt="专注设置：场景预设与短休息、长休息节奏" alt="Focus settings: scene presets and break rhythm">
+            <img data-lang-img="it" src="assets/it-basic.png" data-i18n-alt="专注设置：场景预设与短休息、长休息节奏" alt="Focus settings: scene presets and break rhythm">
+            <img data-lang-img="nl" src="assets/nl-basic.png" data-i18n-alt="专注设置：场景预设与短休息、长休息节奏" alt="Focus settings: scene presets and break rhythm">
+            <img data-lang-img="pt-BR" src="assets/ptbr-basic.png" data-i18n-alt="专注设置：场景预设与短休息、长休息节奏" alt="Focus settings: scene presets and break rhythm">
+          </div>
+          <figcaption data-i18n="m-focus-cap">专注设置 · 五个数字与多场景预设</figcaption>
+        </figure>
+      </section>
+
+      <!-- ==================== 05 智能暂停 ==================== -->
+      <section id="pause">
+        <h2 class="sec"><span data-i18n>智能暂停</span><span class="badge">PRO</span></h2>
+        <p class="sec-lead" data-i18n="m-pause-lead">智能暂停让计时器自己判断「现在该不该数」。三类检测各自独立开关，默认全部关闭；同时命中时按「会议 &gt; 录屏 &gt; 空闲」的优先级处理。</p>
+        <h3 data-i18n>空闲检测</h3>
+        <p data-i18n="m-pause-idle">键盘、鼠标、触控板没有操作满阈值（默认 60 秒，最小 5 秒）就自动暂停专注计时，你回来一动手就继续。离席倒水、起身接电话都不会再被算进专注时长。</p>
+        <h3 data-i18n>会议检测</h3>
+        <ul>
+          <li data-i18n="m-pause-meet1">摄像头被占用，或会议 App 自己正在采音时，自动暂停计时，恢复后接着数。</li>
+          <li data-i18n="m-pause-meet2">内置识别 Zoom、Microsoft Teams、Cisco Webex、腾讯会议、企业微信（含其内置会议）、飞书 / Lark、钉钉、微信。</li>
+          <li data-i18n="m-pause-meet3">用别的软件开会？在该节「添加应用」里从「应用程序」文件夹多选你自己的工具——App 只记录它的名称与 Bundle ID，点「保存」后才生效。用网页开会就把浏览器加进来，它调用麦克风时同样会被识别。</li>
+        </ul>
+        <h3 data-i18n>录屏检测</h3>
+        <ul>
+          <li data-i18n="m-pause-rec1">系统录屏与截图工具条（⌘⇧5）、屏幕共享，以及常见第三方录屏器（OBS、QuickTime Player、ScreenFlow、Camtasia、Snagit、Screen Studio、Tella、Descript、OmniRecorder 等）在跑时暂停，免得遮罩挡进录制画面。</li>
+          <li data-i18n="m-pause-rec2">macOS 不公开「某个 App 正在录制」这个信息，所以第三方录屏器一旦被检测到运行就视为录屏；同样可以用「添加应用」补上你自己的工具。</li>
+        </ul>
+        <h3 data-i18n>休眠与锁屏</h3>
+        <p data-i18n="m-pause-sleep">合盖、休眠或锁屏时计时会自动暂停，唤醒后继续，专注与休息阶段都适用。这是基础行为，免费版同样生效，不需要 Pro。</p>
+        <h3 data-i18n>这些检测会不会偷看我的屏幕</h3>
+        <p data-i18n="m-pause-privacy">不会。检测只读系统的被动状态：设备当前有没有被某个进程占用、哪些进程在运行、距离上次键鼠操作过了多久。FocusRest 不采集画面、不采集声音、不记录任何输入内容，也不保存检测历史；结果用完即弃，只用来决定「这一刻要不要暂停计时」。</p>
+        <figure class="shot">
+          <div class="frame">
+            <img data-lang-img="zh" src="assets/cn-smart-pause.png" data-i18n-alt alt="智能暂停：空闲、会议与录屏检测设置">
+            <img data-lang-img="zh-Hant" src="assets/tw-smart-pause.png" data-i18n-alt="智能暂停：空闲、会议与录屏检测设置" alt="Smart pause settings: idle, meeting and recording detection">
+            <img data-lang-img="en" src="assets/en-smart-pause.png" data-i18n-alt="智能暂停：空闲、会议与录屏检测设置" alt="Smart pause settings: idle, meeting and recording detection">
+            <img data-lang-img="ja" src="assets/ja-smart-pause.png" data-i18n-alt="智能暂停：空闲、会议与录屏检测设置" alt="Smart pause settings: idle, meeting and recording detection">
+            <img data-lang-img="ko" src="assets/ko-smart-pause.png" data-i18n-alt="智能暂停：空闲、会议与录屏检测设置" alt="Smart pause settings: idle, meeting and recording detection">
+            <img data-lang-img="de" src="assets/de-smart-pause.png" data-i18n-alt="智能暂停：空闲、会议与录屏检测设置" alt="Smart pause settings: idle, meeting and recording detection">
+            <img data-lang-img="es" src="assets/es-smart-pause.png" data-i18n-alt="智能暂停：空闲、会议与录屏检测设置" alt="Smart pause settings: idle, meeting and recording detection">
+            <img data-lang-img="fr" src="assets/fr-smart-pause.png" data-i18n-alt="智能暂停：空闲、会议与录屏检测设置" alt="Smart pause settings: idle, meeting and recording detection">
+            <img data-lang-img="it" src="assets/it-smart-pause.png" data-i18n-alt="智能暂停：空闲、会议与录屏检测设置" alt="Smart pause settings: idle, meeting and recording detection">
+            <img data-lang-img="nl" src="assets/nl-smart-pause.png" data-i18n-alt="智能暂停：空闲、会议与录屏检测设置" alt="Smart pause settings: idle, meeting and recording detection">
+            <img data-lang-img="pt-BR" src="assets/ptbr-smart-pause.png" data-i18n-alt="智能暂停：空闲、会议与录屏检测设置" alt="Smart pause settings: idle, meeting and recording detection">
+          </div>
+          <figcaption data-i18n="m-pause-cap">智能暂停 · 空闲、会议、录屏三类检测各自独立开关</figcaption>
+        </figure>
+      </section>
+
+      <!-- ==================== 06 休息设置 ==================== -->
+      <section id="break">
+        <h2 class="sec" data-i18n>休息设置</h2>
+        <p class="sec-lead" data-i18n="m-break-lead">这一页决定「这段休息怎么进行、长什么样」。板块从上到下依次是：休息音乐、提醒设置、按钮设置、背景设置、文案设置、休息页面预览。</p>
+        <h3><span data-i18n>休息音乐</span><span class="badge">PRO</span></h3>
+        <ul>
+          <li data-i18n="m-music-1">点「本地文件」从 Mac 上多选自己的音频，FocusRest 会把副本存进 App 自己的目录，原文件不动；最多 10 首。开关默认关闭、列表默认空。</li>
+          <li data-i18n="m-music-2">播放模式三档：「单首」固定播列表第一首，「循环」按列表顺序轮播（行可以拖拽排序），「随机」每次换一首、多首时不会连着重播同一首。</li>
+          <li data-i18n="m-music-3">打开之后，这一段休息多长由曲目说了算——曲终即结束，不设上限掐断。此时「专注设置」里的休息时长会标注「由休息音乐接管」，结束提示音也不再叠加。</li>
+          <li data-i18n="m-music-4">曲目行留空时保存会被拦下（和「请先选择背景图片」同一口径）；某首文件损坏或读不到时，App 会静默当作一次普通定时休息。</li>
+        </ul>
+        <h3 data-i18n>提醒设置</h3>
+        <ul>
+          <li data-i18n-html="m-remind-1"><strong>休息提前提醒</strong>：进休息前在鼠标光标旁倒数。免费版可选「关闭 / 15 秒」，30 秒与 60 秒属于 Pro；把光标悬停在档位上就能按真实节奏预览一次，不改你的选择。</li>
+          <li data-i18n-html="m-remind-2"><strong>休息结束提示音</strong><span class="badge">PRO</span>：休息自然到点时轻响一声，可选 macOS 内置的 8 枚两秒以内短音（Tink、Pop、Glass、Blow、Bottle、Morse、Ping、Purr），默认「关闭」，改选时立刻试听一次。声音名是系统专名，各语言下都显示原名。</li>
+          <li data-i18n="m-remind-3">跳过和延迟是你主动收段，不算「到点」，不响提示音；正在播音乐的那一段也不响——曲终本身就是结束信号。</li>
+        </ul>
+        <h3 data-i18n>按钮设置</h3>
+        <ul>
+          <li data-i18n-html="m-btn-1">休息页默认带「跳过休息」和「延迟 5 分钟」两个按钮，<strong>免费版一样可见可用</strong>——不会有人被锁在屏幕前。</li>
+          <li data-i18n="m-btn-2">Pro 可以改延迟时长、单独关掉延迟或跳过按钮，还能开「隔次显示延迟」：每隔一次休息才给延迟入口。</li>
+        </ul>
+        <h3 data-i18n>背景设置</h3>
+        <ul>
+          <li data-i18n-html="m-bg-1"><strong>渐变</strong>（免费默认档）：内置预设随便换；背景色板会缓慢流动、偶有流星掠过。</li>
+          <li data-i18n-html="m-bg-2"><strong>流光</strong><span class="badge">PRO</span>：漂移光斑组成的天空；打开天气后，色板随天气现象与昼夜自动切换，没天气时用默认紫蓝板。</li>
+          <li data-i18n-html="m-bg-3"><strong>自定义图片</strong><span class="badge">PRO</span>：用本机照片，图片上会盖一层半透明深色来保证文字可读。</li>
+          <li data-i18n-html="m-bg-4"><strong>背景透明度</strong>：20%–100%，数值越低越透出底下的桌面，透出的是磨砂质感。</li>
+        </ul>
+        <h3 data-i18n>文案设置</h3>
+        <p data-i18n="m-text-1">换休息页文字的前景色。护眼提示文案由 App 内置的文案池轮换，每段休息都保证和上一条不同。</p>
+        <h3 data-i18n>休息页面预览</h3>
+        <p data-i18n="m-preview-1">预览用的是真实休息页那一棵界面树，所见即所得：按上方草稿实时渲染，点缩略图可全屏查看，把本页滚到底会播放一次动效演示，顶部还能切「短休息 / 长休息」分别看效果。</p>
+        <figure class="shot">
+          <div class="frame">
+            <img data-lang-img="zh" src="assets/cn-advanced.png" data-i18n-alt alt="休息设置：休息音乐、提醒、按钮、背景与文案">
+            <img data-lang-img="zh-Hant" src="assets/tw-advanced.png" data-i18n-alt="休息设置：休息音乐、提醒、按钮、背景与文案" alt="Break settings: music, reminders, buttons, background and text">
+            <img data-lang-img="en" src="assets/en-advanced.png" data-i18n-alt="休息设置：休息音乐、提醒、按钮、背景与文案" alt="Break settings: music, reminders, buttons, background and text">
+            <img data-lang-img="ja" src="assets/ja-advanced.png" data-i18n-alt="休息设置：休息音乐、提醒、按钮、背景与文案" alt="Break settings: music, reminders, buttons, background and text">
+            <img data-lang-img="ko" src="assets/ko-advanced.png" data-i18n-alt="休息设置：休息音乐、提醒、按钮、背景与文案" alt="Break settings: music, reminders, buttons, background and text">
+            <img data-lang-img="de" src="assets/de-advanced.png" data-i18n-alt="休息设置：休息音乐、提醒、按钮、背景与文案" alt="Break settings: music, reminders, buttons, background and text">
+            <img data-lang-img="es" src="assets/es-advanced.png" data-i18n-alt="休息设置：休息音乐、提醒、按钮、背景与文案" alt="Break settings: music, reminders, buttons, background and text">
+            <img data-lang-img="fr" src="assets/fr-advanced.png" data-i18n-alt="休息设置：休息音乐、提醒、按钮、背景与文案" alt="Break settings: music, reminders, buttons, background and text">
+            <img data-lang-img="it" src="assets/it-advanced.png" data-i18n-alt="休息设置：休息音乐、提醒、按钮、背景与文案" alt="Break settings: music, reminders, buttons, background and text">
+            <img data-lang-img="nl" src="assets/nl-advanced.png" data-i18n-alt="休息设置：休息音乐、提醒、按钮、背景与文案" alt="Break settings: music, reminders, buttons, background and text">
+            <img data-lang-img="pt-BR" src="assets/ptbr-advanced.png" data-i18n-alt="休息设置：休息音乐、提醒、按钮、背景与文案" alt="Break settings: music, reminders, buttons, background and text">
+          </div>
+          <figcaption data-i18n="m-break-cap">休息设置 · 音乐、提醒、按钮、背景、文案与实时预览</figcaption>
+        </figure>
+      </section>
+
+      <!-- ==================== 07 休息遮罩 ==================== -->
+      <section id="overlay">
+        <h2 class="sec" data-i18n>休息遮罩里能做什么</h2>
+        <p class="sec-lead" data-i18n="m-ov-lead">到点时，每一块屏幕都会被休息页盖住——这是 FocusRest 真正帮你离开屏幕的那一下。</p>
+        <ul>
+          <li data-i18n="m-ov-1">遮罩在每块物理屏幕上各开一个，插入第二块显示器或改分辨率时自动跟随，不会漏掉某一块。</li>
+          <li data-i18n="m-ov-2">呼吸式倒计时配一条细进度条，按剩余时间收缩；下面是轮换的护眼提示文案，提醒你起身、望一眼 6 米外的地方。</li>
+          <li data-i18n="m-ov-3">左上角的天气胶囊（Pro 且已开天气时）显示所选城市的温度与天气现象。</li>
+          <li data-i18n="m-ov-4">开着休息音乐时会出现一条播放条：点律动条暂停或继续、拖轨道调音量、点喇叭静音，曲名太长会横向滚动。暂停只停声音，不停计时。</li>
+          <li data-i18n="m-ov-5">底部是「跳过休息」和「延迟 5 分钟」；不想等按钮，也可以直接打开菜单栏面板点「返回专注」。</li>
+          <li data-i18n="m-ov-6">休息段自然结束时，如果开了结束提示音会轻响一声；期间电脑休眠或锁屏，休息会一并挂起，唤醒后接着走完。</li>
+        </ul>
+        <figure class="shot">
+          <div class="frame">
+            <img data-lang-img="zh" src="assets/cn-break-night.png" data-i18n-alt alt="全屏休息遮罩：流光背景、天气胶囊与延迟、跳过按钮">
+            <img data-lang-img="zh-Hant" src="assets/tw-break-night.png" data-i18n-alt="全屏休息遮罩：流光背景、天气胶囊与延迟、跳过按钮" alt="Full-screen break overlay with aurora backdrop, weather capsule and delay / skip">
+            <img data-lang-img="en" src="assets/en-break-night.png" data-i18n-alt="全屏休息遮罩：流光背景、天气胶囊与延迟、跳过按钮" alt="Full-screen break overlay with aurora backdrop, weather capsule and delay / skip">
+            <img data-lang-img="ja" src="assets/ja-break-night.png" data-i18n-alt="全屏休息遮罩：流光背景、天气胶囊与延迟、跳过按钮" alt="Full-screen break overlay with aurora backdrop, weather capsule and delay / skip">
+            <img data-lang-img="ko" src="assets/ko-break-night.png" data-i18n-alt="全屏休息遮罩：流光背景、天气胶囊与延迟、跳过按钮" alt="Full-screen break overlay with aurora backdrop, weather capsule and delay / skip">
+            <img data-lang-img="de" src="assets/de-break-night.png" data-i18n-alt="全屏休息遮罩：流光背景、天气胶囊与延迟、跳过按钮" alt="Full-screen break overlay with aurora backdrop, weather capsule and delay / skip">
+            <img data-lang-img="es" src="assets/es-break-night.png" data-i18n-alt="全屏休息遮罩：流光背景、天气胶囊与延迟、跳过按钮" alt="Full-screen break overlay with aurora backdrop, weather capsule and delay / skip">
+            <img data-lang-img="fr" src="assets/fr-break-night.png" data-i18n-alt="全屏休息遮罩：流光背景、天气胶囊与延迟、跳过按钮" alt="Full-screen break overlay with aurora backdrop, weather capsule and delay / skip">
+            <img data-lang-img="it" src="assets/it-break-night.png" data-i18n-alt="全屏休息遮罩：流光背景、天气胶囊与延迟、跳过按钮" alt="Full-screen break overlay with aurora backdrop, weather capsule and delay / skip">
+            <img data-lang-img="nl" src="assets/nl-break-night.png" data-i18n-alt="全屏休息遮罩：流光背景、天气胶囊与延迟、跳过按钮" alt="Full-screen break overlay with aurora backdrop, weather capsule and delay / skip">
+            <img data-lang-img="pt-BR" src="assets/ptbr-break-night.png" data-i18n-alt="全屏休息遮罩：流光背景、天气胶囊与延迟、跳过按钮" alt="Full-screen break overlay with aurora backdrop, weather capsule and delay / skip">
+          </div>
+          <figcaption data-i18n="m-ov-cap">休息遮罩 · 倒计时、进度条、天气胶囊与跳过 / 延迟</figcaption>
+        </figure>
+      </section>
+
+      <!-- ==================== 08 数据统计 ==================== -->
+      <section id="stats">
+        <h2 class="sec" data-i18n>数据统计</h2>
+        <p class="sec-lead" data-i18n="m-stat-lead">这一页只回答一件事：最近休息得怎么样。它给你趋势，不给你排名。</p>
+        <ul>
+          <li data-i18n="m-stat-1">五类记录：专注、短休息、长休息、延迟、跳过；概览给出次数与总时长，下面是按时段的分布图。</li>
+          <li data-i18n="m-stat-2">周期：「今日」免费可看，「昨日 / 本周 / 本月 / 上月」属于 Pro。</li>
+          <li data-i18n="m-stat-3">「导出 Excel 数据」生成一份带样式的 .xlsx：顶部数字条、逐日明细与合计行，表头带统计区间，且跟随当前界面语言。</li>
+          <li data-i18n="m-stat-4">合计按整段区间取整、明细按单日取整，两种口径相加可能差 1–2 分钟，这不是丢数据。</li>
+          <li data-i18n="m-stat-5">记录只保留最近 180 天，全部存在你的 Mac 上；没有云同步，卸载即清空。</li>
+          <li data-i18n="m-stat-6">会议时长（Pro）：自动暂停期间识别为会议的时段会整段计一次，概览在「专注」与「休息」之间多出一行；不足 1 分钟的瞬占会被丢弃。</li>
+        </ul>
+        <figure class="shot">
+          <div class="frame">
+            <img data-lang-img="zh" src="assets/cn-stats.png" data-i18n-alt alt="数据统计：次数与时长概览、时段分布图与导出 Excel">
+            <img data-lang-img="zh-Hant" src="assets/tw-stats.png" data-i18n-alt="数据统计：次数与时长概览、时段分布图与导出 Excel" alt="Statistics: counts and durations, time-of-day chart and Excel export">
+            <img data-lang-img="en" src="assets/en-stats.png" data-i18n-alt="数据统计：次数与时长概览、时段分布图与导出 Excel" alt="Statistics: counts and durations, time-of-day chart and Excel export">
+            <img data-lang-img="ja" src="assets/ja-stats.png" data-i18n-alt="数据统计：次数与时长概览、时段分布图与导出 Excel" alt="Statistics: counts and durations, time-of-day chart and Excel export">
+            <img data-lang-img="ko" src="assets/ko-stats.png" data-i18n-alt="数据统计：次数与时长概览、时段分布图与导出 Excel" alt="Statistics: counts and durations, time-of-day chart and Excel export">
+            <img data-lang-img="de" src="assets/de-stats.png" data-i18n-alt="数据统计：次数与时长概览、时段分布图与导出 Excel" alt="Statistics: counts and durations, time-of-day chart and Excel export">
+            <img data-lang-img="es" src="assets/es-stats.png" data-i18n-alt="数据统计：次数与时长概览、时段分布图与导出 Excel" alt="Statistics: counts and durations, time-of-day chart and Excel export">
+            <img data-lang-img="fr" src="assets/fr-stats.png" data-i18n-alt="数据统计：次数与时长概览、时段分布图与导出 Excel" alt="Statistics: counts and durations, time-of-day chart and Excel export">
+            <img data-lang-img="it" src="assets/it-stats.png" data-i18n-alt="数据统计：次数与时长概览、时段分布图与导出 Excel" alt="Statistics: counts and durations, time-of-day chart and Excel export">
+            <img data-lang-img="nl" src="assets/nl-stats.png" data-i18n-alt="数据统计：次数与时长概览、时段分布图与导出 Excel" alt="Statistics: counts and durations, time-of-day chart and Excel export">
+            <img data-lang-img="pt-BR" src="assets/ptbr-stats.png" data-i18n-alt="数据统计：次数与时长概览、时段分布图与导出 Excel" alt="Statistics: counts and durations, time-of-day chart and Excel export">
+          </div>
+          <figcaption data-i18n="m-stat-cap">数据统计 · 概览、分布与一键导出 Excel</figcaption>
+        </figure>
+      </section>
+
+      <!-- ==================== 09 Pro 与订阅 ==================== -->
+      <section id="pro">
+        <h2 class="sec" data-i18n>Pro 与订阅</h2>
+        <p class="sec-lead" data-i18n="m-pro-lead">免费版不是试用版：计时、全屏休息遮罩、跳过与延迟、休眠锁屏自动暂停、每日轮换的护眼文案、开机自启、今日统计都能一直用。Pro 解锁的是进阶项：智能暂停、Apple Weather 天气、休息音乐与结束提示音、30 / 60 秒提前提醒、休息页深度自定义、多场景预设、以及「今日」以外的统计周期。</p>
+        <ul>
+          <li data-i18n="m-pro-1">三档：按月订阅、按年订阅、一次性买断。月付与年付新用户均有 7 天免费试用，由 App Store 提供；价格、支付与取消全部在 App Store 完成。</li>
+          <li data-i18n="m-pro-2">换 Mac 或重装后，到「关于」页底部点「恢复购买」，用同一个 Apple 账户找回授权。</li>
+          <li data-i18n="m-pro-3">拿到优惠码？「关于」页底部的「兑换Pro」会拉起系统兑换弹层，输码和校验都在系统界面里完成；这个入口需要 macOS 15 及以上，14 及以下会自动隐藏。</li>
+          <li data-i18n="m-pro-4">订阅到期或退款后，Pro 相关设置会恢复默认，但 App 在本机留了一份快照：重新开通后自动恢复原样，自定义背景图片与音乐副本也不会被删掉。</li>
+          <li data-i18n="m-pro-5">「关于」页可以看版本与功能亮点（点版本胶囊会切换显示构建号），并有服务条款、隐私政策与官网入口。</li>
+        </ul>
+        <figure class="shot">
+          <div class="frame">
+            <img data-lang-img="zh" src="assets/cn-about.png" data-i18n-alt alt="关于页：版本、功能亮点与恢复购买等入口">
+            <img data-lang-img="zh-Hant" src="assets/tw-about.png" data-i18n-alt="关于页：版本、功能亮点与恢复购买等入口" alt="About: version, feature highlights and restore / redeem entries">
+            <img data-lang-img="en" src="assets/en-about.png" data-i18n-alt="关于页：版本、功能亮点与恢复购买等入口" alt="About: version, feature highlights and restore / redeem entries">
+            <img data-lang-img="ja" src="assets/ja-about.png" data-i18n-alt="关于页：版本、功能亮点与恢复购买等入口" alt="About: version, feature highlights and restore / redeem entries">
+            <img data-lang-img="ko" src="assets/ko-about.png" data-i18n-alt="关于页：版本、功能亮点与恢复购买等入口" alt="About: version, feature highlights and restore / redeem entries">
+            <img data-lang-img="de" src="assets/de-about.png" data-i18n-alt="关于页：版本、功能亮点与恢复购买等入口" alt="About: version, feature highlights and restore / redeem entries">
+            <img data-lang-img="es" src="assets/es-about.png" data-i18n-alt="关于页：版本、功能亮点与恢复购买等入口" alt="About: version, feature highlights and restore / redeem entries">
+            <img data-lang-img="fr" src="assets/fr-about.png" data-i18n-alt="关于页：版本、功能亮点与恢复购买等入口" alt="About: version, feature highlights and restore / redeem entries">
+            <img data-lang-img="it" src="assets/it-about.png" data-i18n-alt="关于页：版本、功能亮点与恢复购买等入口" alt="About: version, feature highlights and restore / redeem entries">
+            <img data-lang-img="nl" src="assets/nl-about.png" data-i18n-alt="关于页：版本、功能亮点与恢复购买等入口" alt="About: version, feature highlights and restore / redeem entries">
+            <img data-lang-img="pt-BR" src="assets/ptbr-about.png" data-i18n-alt="关于页：版本、功能亮点与恢复购买等入口" alt="About: version, feature highlights and restore / redeem entries">
+          </div>
+          <figcaption data-i18n="m-pro-cap">关于页 · 版本、功能亮点、恢复购买与优惠码兑换</figcaption>
+        </figure>
+        <a class="btn-store" data-store-link href="https://apps.apple.com/app/id6835884579" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.86-3.08.38-1.09-.5-2.08-.55-3.2 0-1.44.66-2.62.63-3.58-.39C4.9 15.75 5.1 9.9 9.3 9.65c1.35.07 2.29.74 3.06.79 1.15-.24 2.26-.92 3.5-.83 1.62.13 2.84.8 3.55 2.14-3.16 2.13-2.44 6.32.56 7.36-.62 1.47-1.42 2.9-2.92 1.17zM12.6 9.5c-.2-2.4 1.8-4.5 4.1-4.6.35 2.5-2.2 4.7-4.1 4.6z"/></svg>
+          <span>
+            <span class="small">Download on the</span>
+            <span class="big">App Store</span>
+          </span>
+        </a>
+      </section>
+
+      <!-- ==================== 10 常见问题 ==================== -->
+      <section id="faq">
+        <h2 class="sec" data-i18n>常见问题</h2>
+        <details>
+          <summary data-i18n>找不到 FocusRest 的窗口，也没有 Dock 图标？</summary>
+          <p data-i18n="m-faq1">这是菜单栏 App 的正常状态。看屏幕右上角，点 FocusRest 图标即可打开面板；打开「设置」时才会临时出现 Dock 图标、才能用 ⌘Tab 切回来，关掉设置窗又回到纯菜单栏。</p>
+        </details>
+        <details>
+          <summary data-i18n>全屏遮罩会不会把我困住？</summary>
+          <p data-i18n="m-faq2">不会。休息页默认带「跳过休息」和「延迟 5 分钟」，免费版同样可点，倒计时到点也会自动结束。真正想少被打扰，就在「智能暂停」里打开会议与录屏检测。</p>
+        </details>
+        <details>
+          <summary data-i18n>正在开会 / 上网课，被提醒打断怎么办？</summary>
+          <p data-i18n="m-faq3">Pro 用户打开「会议检测」即可自动暂停；用网页开会就把正在用的浏览器添加到该节的「添加应用」列表里（由它自己调用麦克风时才会命中）。不想用自动检测，也可以在面板点「暂停」并选「会议中」。</p>
+        </details>
+        <details>
+          <summary data-i18n>改了设置好像没生效？</summary>
+          <p data-i18n="m-faq4">先确认点过「保存」——设置页里改的都是草稿。生效后：外观与提醒类立刻可见；专注节奏类在下一段计时生效；切换场景则会马上按新节奏重建当前这一段。全程不需要重启 App。</p>
+        </details>
+        <details>
+          <summary data-i18n>天气一直是空的？</summary>
+          <p data-i18n="m-faq5">天气要同时满足三件事：Pro 已生效、「显示天气」开关打开、已搜索选中一座城市。选中城市后首次抓取需要一点时间；此外城市每天最多改 3 次，额度用完当天就不能再换。</p>
+        </details>
+        <details>
+          <summary data-i18n>休息音乐开着，为什么休息时长不是我设的数？</summary>
+          <p data-i18n="m-faq6">因为这一段交给音乐了：曲目多长，休息就多长，曲终即回到专注。想恢复固定时长，关掉「休息音乐」开关即可，设置页里那两处「由休息音乐接管」的提示也会跟着消失。</p>
+        </details>
+        <details>
+          <summary data-i18n>会用到我的哪些数据、需要哪些权限？</summary>
+          <p data-i18n-html="m-faq7">没有账号、没有服务器、没有第三方统计或广告 SDK，也不申请定位、屏幕录制、辅助功能权限。唯一的出网是天气功能开启后直连 Apple 的天气与地图搜索服务，只带城市名与坐标、你输入的搜索词。详见<a href="privacy.html">隐私政策</a>。</p>
+        </details>
+        <details>
+          <summary data-i18n>怎么彻底退出，卸载前该做什么？</summary>
+          <p data-i18n="m-faq8">面板底部点「退出」并确认即可停止所有提醒。所有数据都在你本机，建议先在「数据统计」里导出 Excel 留底；删除 App 就等于清空全部记录。如果开了「开机自动启动」，记得同时关掉。</p>
+        </details>
+        <details>
+          <summary data-i18n>突然出现的评分弹窗是哪来的？</summary>
+          <p data-i18n="m-faq9">当你自然完成满 3 次休息（跳过或延迟不计），App 会在下次打开设置窗时请系统弹出评分面板。弹不弹、多久弹一次完全由系统决定，App 内没有自制的「给我们打分」弹窗，也不提供换取好评的任何利益。</p>
+        </details>
+      </section>
+
+      <!-- ==================== 收尾 ==================== -->
+      <section id="more">
+        <h2 class="sec" data-i18n>还没解决？</h2>
+        <p data-i18n-html="m-more">邮件联系 MEIHONG DING：<a class="mail" href="mailto:yixigou@163.com">yixigou@163.com</a>，或在 App 的「关于」页找到服务条款与隐私政策。</p>
+        <div class="links">
+          <a href="index.html"><span data-i18n>← 返回首页</span></a>
+          <a href="privacy.html"><span data-i18n>隐私政策</span></a>
+          <a href="terms.html"><span data-i18n>服务条款</span></a>
+        </div>
+      </section>
+
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="index.html" style="font-size:15px">
+      <img class="brand-logo" src="assets/logo.png" alt="" width="20" height="20" style="width:20px;height:20px">
+      FocusRest
+    </a>
+    <span data-i18n>专注有节，护眼有度</span>
+    <span class="grow"></span>
+    <a href="privacy.html"><span data-i18n>隐私政策</span></a>
+    <a href="terms.html"><span data-i18n>服务条款</span></a>
+    <a href="mailto:yixigou@163.com"><span data-i18n>联系我们</span></a>
+    <span>© 2026 MEIHONG DING</span>
+  </div>
+</footer>
+
+<script src="assets/i18n.js"></script>
+<script src="assets/lang/zhHant.js"></script>
+<script src="assets/lang/en.js"></script>
+<script src="assets/lang/ja.js"></script>
+<script src="assets/lang/ko.js"></script>
+<script src="assets/lang/de.js"></script>
+<script src="assets/lang/es.js"></script>
+<script src="assets/lang/fr.js"></script>
+<script src="assets/lang/ptBR.js"></script>
+<script src="assets/lang/it.js"></script>
+<script src="assets/lang/nl.js"></script>
+<script>
+  /* 目录滚动高亮：右侧正文滚到哪儿，左侧对应条目就点亮（不新增文案，字典无需同步） */
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+    if (!links.length) return;
+    // 只挂有目录项的章节：收尾的 #more 不在目录里，滚过去时保持「常见问题」亮着
+    var pairs = [];
+    links.forEach(function (a) {
+      var sec = document.getElementById(a.getAttribute('href').slice(1));
+      if (sec) pairs.push([a, sec]);
+    });
+    if (!pairs.length) return;
+
+    var current = -1;
+    function update() {
+      // 判定线取粘顶 header 下方一点：章节顶越线即接管，与锚点 scroll-margin-top 同口径
+      var line = 140;
+      var idx = 0;
+      for (var i = 0; i < pairs.length; i++) {
+        if (pairs[i][1].getBoundingClientRect().top <= line) idx = i;
+      }
+      // 触底兜底：末段太短够不到判定线时，也要亮最后一项
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        idx = pairs.length - 1;
+      }
+      if (idx === current) return;
+      current = idx;
+      pairs.forEach(function (p, i) { p[0].classList.toggle('active', i === idx); });
+    }
+
+    var ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; update(); });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  })();
+</script>
+</body>
+</html>

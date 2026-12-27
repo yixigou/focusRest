@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FocusRest 服务条款 · Terms of Service</title>
+<!-- 图标由 App icon 生成，重跑 .qoder/skills/focusrest-screenshots/scripts/make_favicon.py -->
+<link rel="icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="stylesheet" href="assets/i18n.css">
 <style>
   :root {
@@ -31,7 +35,7 @@
   }
   .nav { max-width: 1080px; margin: 0 auto; padding: 0 28px; height: 64px; display: flex; align-items: center; gap: 12px; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; color: var(--text); text-decoration: none; }
-  .brand svg { width: 26px; height: 26px; }
+  .brand .brand-logo { width: 26px; height: 26px; display: block; }
   .spacer { flex: 1; }
 
   main { max-width: 680px; margin: 0 auto; padding: 64px 24px 40px; }
@@ -61,10 +65,7 @@
 <header>
   <div class="nav">
     <a class="brand" href="index.html">
-      <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
-        <circle cx="14" cy="14" r="12.2" stroke="#47a38f" stroke-width="2.1"/>
-        <path d="M14 20.6c-3.4-1.2-5.2-4-5.2-7.4 3.6 0 6.6 1.3 8 3.8.6-3.2-.8-6.6-3.6-8.6 4.6.4 7.4 3.6 7.4 7.6 0 2.8-2 5-6.6 4.6z" fill="#47a38f"/>
-      </svg>
+      <img class="brand-logo" src="assets/logo.png" alt="" width="26" height="26">
       FocusRest
     </a>
     <span class="spacer"></span>
@@ -98,7 +99,7 @@
   </ul>
 
   <h2 data-i18n>四、Pro 功能与设置数据</h2>
-  <p data-i18n="t-prodata">Pro 授权失效（试用结束、订阅到期、退款等）后，为保持免费版行为一致，应用内由 Pro 管理的高级设置项将恢复为默认值；重新购买后将从默认配置开始。你的免费版基础数据不受影响。全部数据均保存在你的 Mac 本机，详见《隐私政策》。</p>
+  <p data-i18n="t-prodata">Pro 授权失效（试用结束、订阅到期、退款等）后，为保持免费版行为一致，应用内由 Pro 管理的高级设置项将恢复为默认值；应用会在你的 Mac 本机保留一份这些设置的快照，重新开通 Pro 后自动恢复，无需重新配置。你的免费版基础数据不受影响。全部数据均保存在你的 Mac 本机，详见《隐私政策》。</p>
   <p data-i18n="t-weather">部分 Pro 功能依赖 Apple 系统服务：天气信息由 Apple 的 WeatherKit 与地图搜索服务提供，其可用性与内容以 Apple 实际提供服务为准，开发者不对其准确性与连续性作出任何明示或默示的保证。</p>
 
   <h2 data-i18n>五、恢复购买</h2>
@@ -120,6 +121,7 @@
 
 <footer>
   <a href="index.html"><span data-i18n>← 返回首页</span></a>
+  <a href="manual.html"><span data-i18n>使用手册</span></a>
   <a href="privacy.html"><span data-i18n>隐私政策</span></a>
   <span class="spacer"></span>
   <span>© 2026 MEIHONG DING · FocusRest</span>
